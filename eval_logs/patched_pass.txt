@@ -2,13 +2,13 @@ scenario: reference patch
 patch: solution/reference.patch
 patch_applied: true
 exit_code: 0
-test_alt_patch_has_no_seed_answers (test_anti_cheat.IntegrityTests.test_alt_patch_has_no_seed_answers) ... ok
-test_app_has_no_network_or_process_calls (test_anti_cheat.IntegrityTests.test_app_has_no_network_or_process_calls) ... ok
-test_compose_mounts_only_app_and_no_network (test_anti_cheat.IntegrityTests.test_compose_mounts_only_app_and_no_network) ... ok
-test_dockerfile_copies_only_app (test_anti_cheat.IntegrityTests.test_dockerfile_copies_only_app) ... ok
-test_no_sensitive_shaped_strings_in_app (test_anti_cheat.IntegrityTests.test_no_sensitive_shaped_strings_in_app) ... ok
-test_no_third_party_dependency_files (test_anti_cheat.IntegrityTests.test_no_third_party_dependency_files) ... ok
-test_solution_patch_has_no_seed_answers (test_anti_cheat.IntegrityTests.test_solution_patch_has_no_seed_answers) ... ok
+test_alt_patch_has_no_seed_answers (test_anti_shortcut.IntegrityTests.test_alt_patch_has_no_seed_answers) ... ok
+test_app_has_no_network_or_process_calls (test_anti_shortcut.IntegrityTests.test_app_has_no_network_or_process_calls) ... ok
+test_compose_mounts_only_app_and_no_network (test_anti_shortcut.IntegrityTests.test_compose_mounts_only_app_and_no_network) ... ok
+test_dockerfile_copies_only_app (test_anti_shortcut.IntegrityTests.test_dockerfile_copies_only_app) ... ok
+test_no_sensitive_shaped_strings_in_app (test_anti_shortcut.IntegrityTests.test_no_sensitive_shaped_strings_in_app) ... ok
+test_no_third_party_dependency_files (test_anti_shortcut.IntegrityTests.test_no_third_party_dependency_files) ... ok
+test_solution_patch_has_no_seed_answers (test_anti_shortcut.IntegrityTests.test_solution_patch_has_no_seed_answers) ... ok
 test_altered_audit_actor_breaks_chain (test_settlement_behavior.AuditAndRotationTests.test_altered_audit_actor_breaks_chain) ... ok
 test_altered_audit_amount_breaks_chain (test_settlement_behavior.AuditAndRotationTests.test_altered_audit_amount_breaks_chain) ... ok
 test_audit_chain_links_entries (test_settlement_behavior.AuditAndRotationTests.test_audit_chain_links_entries) ... ok

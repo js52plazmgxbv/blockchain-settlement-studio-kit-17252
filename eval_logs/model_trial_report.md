@@ -5,7 +5,8 @@
 The trial ran in isolated temporary copies of this repository inside
 the build sandbox, with PYTHONHASHSEED set to 0 and bytecode writing
 disabled. Each scenario started from the pristine baseline, applied
-at most one patch with git apply, and ran the full suite through
+at most one patch with the pure Python unified diff applier in
+eval_logs/apply_patch.py, and ran the full suite through
 `python3 -m unittest discover -s tests -v`. The machine readable
 record is eval_logs/model_trial_log.jsonl and the raw suite output
 is kept in unmodified_fail.txt, patched_pass.txt, alt_impl_pass.txt,

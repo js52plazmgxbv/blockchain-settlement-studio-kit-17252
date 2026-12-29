@@ -26,7 +26,7 @@ and run as part of the 69 test suite in every scenario.
    or private key markers. The only demo signing fixture is a labeled
    synthetic fixture in seed.json. Result: pass, enforced by test.
 6. Dependency additions: there is no requirements file, no package
-   installation step, and the SPDX scan finds 15 standard library
+   installation step, and the SPDX scan finds 16 standard library
    or local imports with zero third party and zero copyleft
    dependencies. Result: pass, see spdx_scan.txt.
 7. Partial fix credit: hmac only, amount only, and compliance only
