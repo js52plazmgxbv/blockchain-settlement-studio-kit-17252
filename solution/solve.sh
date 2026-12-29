@@ -3,7 +3,7 @@
 # Works from the repo root, from solution/, and in a container where
 # only app/ is present beside a copied patch file.
 set -eu
-SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 PATCH="$SCRIPT_DIR/reference.patch"
 if [ -f "$SCRIPT_DIR/../app/settlement.py" ]; then
   cd "$SCRIPT_DIR/.."

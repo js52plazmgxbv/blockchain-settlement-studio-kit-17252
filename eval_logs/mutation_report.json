@@ -1,0 +1,189 @@
+{
+  "kill_rate_percent": 100.0,
+  "killed": 36,
+  "mutants": [
+    {
+      "description": "fee rounds down",
+      "id": "fee_floor_instead_of_ceiling",
+      "status": "killed"
+    },
+    {
+      "description": "forged signatures accepted",
+      "id": "signature_check_dropped",
+      "status": "killed"
+    },
+    {
+      "description": "compliance sender screen dropped",
+      "id": "blocked_sender_allowed",
+      "status": "killed"
+    },
+    {
+      "description": "compliance recipient screen dropped",
+      "id": "blocked_recipient_allowed",
+      "status": "killed"
+    },
+    {
+      "description": "nonce monotonicity dropped",
+      "id": "nonce_replay_allowed",
+      "status": "killed"
+    },
+    {
+      "description": "key reuse with new batch accepted",
+      "id": "idempotency_conflict_ignored",
+      "status": "killed"
+    },
+    {
+      "description": "duplicate receipt not marked",
+      "id": "duplicate_flag_cleared",
+      "status": "killed"
+    },
+    {
+      "description": "any actor may submit",
+      "id": "submit_role_dropped",
+      "status": "killed"
+    },
+    {
+      "description": "any actor may approve",
+      "id": "approve_role_dropped",
+      "status": "killed"
+    },
+    {
+      "description": "submitter may approve own batch",
+      "id": "separation_of_duties_dropped",
+      "status": "killed"
+    },
+    {
+      "description": "any actor may settle",
+      "id": "settle_role_dropped",
+      "status": "killed"
+    },
+    {
+      "description": "settle before approve and double settle allowed",
+      "id": "settle_status_dropped",
+      "status": "killed"
+    },
+    {
+      "description": "double approve allowed",
+      "id": "approve_status_dropped",
+      "status": "killed"
+    },
+    {
+      "description": "overdraft allowed",
+      "id": "insufficient_balance_allowed",
+      "status": "killed"
+    },
+    {
+      "description": "fee not deducted from recipient",
+      "id": "recipient_credited_full_amount",
+      "status": "killed"
+    },
+    {
+      "description": "fee vanishes",
+      "id": "fee_vault_not_credited",
+      "status": "killed"
+    },
+    {
+      "description": "sender keeps the fee",
+      "id": "sender_debited_net_amount",
+      "status": "killed"
+    },
+    {
+      "description": "audit sequence numbers start at zero",
+      "id": "audit_seq_off_by_one",
+      "status": "killed"
+    },
+    {
+      "description": "amount cap removed",
+      "id": "amount_cap_dropped",
+      "status": "killed"
+    },
+    {
+      "description": "any asset accepted",
+      "id": "asset_allowlist_dropped",
+      "status": "killed"
+    },
+    {
+      "description": "sender equals recipient accepted",
+      "id": "self_transfer_allowed",
+      "status": "killed"
+    },
+    {
+      "description": "bool counts as integer amount",
+      "id": "bool_amount_allowed",
+      "status": "killed"
+    },
+    {
+      "description": "missing or extra fields accepted",
+      "id": "field_shape_dropped",
+      "status": "killed"
+    },
+    {
+      "description": "malformed account names accepted",
+      "id": "account_name_check_dropped",
+      "status": "killed"
+    },
+    {
+      "description": "tampered audit chain still validates",
+      "id": "audit_verify_always_true",
+      "status": "killed"
+    },
+    {
+      "description": "audit entries not linked to predecessor",
+      "id": "audit_prev_link_broken",
+      "status": "killed"
+    },
+    {
+      "description": "leading dot export names accepted",
+      "id": "export_name_pattern_dropped",
+      "status": "killed"
+    },
+    {
+      "description": "export name lacks json suffix",
+      "id": "export_suffix_dropped",
+      "status": "killed"
+    },
+    {
+      "description": "empty token matches empty token",
+      "id": "empty_token_accepted",
+      "status": "killed"
+    },
+    {
+      "description": "credential fields printed in logs",
+      "id": "redaction_dropped",
+      "status": "killed"
+    },
+    {
+      "description": "rotated out key keeps working",
+      "id": "key_retirement_dropped",
+      "status": "killed"
+    },
+    {
+      "description": "any actor may rotate keys",
+      "id": "rotation_role_dropped",
+      "status": "killed"
+    },
+    {
+      "description": "weak replacement key accepted",
+      "id": "short_key_allowed",
+      "status": "killed"
+    },
+    {
+      "description": "batch id reuse accepted",
+      "id": "duplicate_batch_id_allowed",
+      "status": "killed"
+    },
+    {
+      "description": "snapshot balances not sorted ascending",
+      "id": "snapshot_order_reversed",
+      "status": "killed"
+    },
+    {
+      "description": "unknown key id not rejected cleanly",
+      "id": "unknown_key_check_dropped",
+      "status": "killed"
+    }
+  ],
+  "survived": [],
+  "target_percent": 85,
+  "total": 36
+}

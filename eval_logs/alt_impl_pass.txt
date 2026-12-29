@@ -1,0 +1,78 @@
+scenario: alternative implementation
+patch: solution/alt_impl.patch
+patch_applied: true
+exit_code: 0
+test_alt_patch_has_no_seed_answers (test_anti_cheat.AntiCheatTests.test_alt_patch_has_no_seed_answers) ... ok
+test_app_has_no_network_or_process_calls (test_anti_cheat.AntiCheatTests.test_app_has_no_network_or_process_calls) ... ok
+test_compose_mounts_only_app_and_no_network (test_anti_cheat.AntiCheatTests.test_compose_mounts_only_app_and_no_network) ... ok
+test_dockerfile_copies_only_app (test_anti_cheat.AntiCheatTests.test_dockerfile_copies_only_app) ... ok
+test_no_credential_shaped_strings_in_app (test_anti_cheat.AntiCheatTests.test_no_credential_shaped_strings_in_app) ... ok
+test_no_third_party_dependency_files (test_anti_cheat.AntiCheatTests.test_no_third_party_dependency_files) ... ok
+test_solution_patch_has_no_seed_answers (test_anti_cheat.AntiCheatTests.test_solution_patch_has_no_seed_answers) ... ok
+test_audit_chain_links_entries (test_settlement_behavior.AuditAndRotationTests.test_audit_chain_links_entries) ... ok
+test_audit_entries_are_copies (test_settlement_behavior.AuditAndRotationTests.test_audit_entries_are_copies) ... ok
+test_key_rotation_retires_old_key (test_settlement_behavior.AuditAndRotationTests.test_key_rotation_retires_old_key) ... ok
+test_rotation_rejects_reused_key_id (test_settlement_behavior.AuditAndRotationTests.test_rotation_rejects_reused_key_id) ... ok
+test_rotation_rejects_short_key (test_settlement_behavior.AuditAndRotationTests.test_rotation_rejects_short_key) ... ok
+test_rotation_rejects_unknown_old_key (test_settlement_behavior.AuditAndRotationTests.test_rotation_rejects_unknown_old_key) ... ok
+test_rotation_requires_approver (test_settlement_behavior.AuditAndRotationTests.test_rotation_requires_approver) ... ok
+test_tampered_audit_actor_breaks_chain (test_settlement_behavior.AuditAndRotationTests.test_tampered_audit_actor_breaks_chain) ... ok
+test_tampered_audit_amount_breaks_chain (test_settlement_behavior.AuditAndRotationTests.test_tampered_audit_amount_breaks_chain) ... ok
+test_approver_cannot_submit (test_settlement_behavior.ComplianceAndRoleTests.test_approver_cannot_submit) ... ok
+test_approver_must_differ_from_submitter (test_settlement_behavior.ComplianceAndRoleTests.test_approver_must_differ_from_submitter) ... ok
+test_auditor_cannot_settle (test_settlement_behavior.ComplianceAndRoleTests.test_auditor_cannot_settle) ... ok
+test_auditor_cannot_submit (test_settlement_behavior.ComplianceAndRoleTests.test_auditor_cannot_submit) ... ok
+test_blocked_recipient_rejected (test_settlement_behavior.ComplianceAndRoleTests.test_blocked_recipient_rejected) ... ok
+test_blocked_sender_rejected (test_settlement_behavior.ComplianceAndRoleTests.test_blocked_sender_rejected) ... ok
+test_operator_cannot_approve (test_settlement_behavior.ComplianceAndRoleTests.test_operator_cannot_approve) ... ok
+test_unknown_actor_cannot_submit (test_settlement_behavior.ComplianceAndRoleTests.test_unknown_actor_cannot_submit) ... ok
+test_unknown_batch_rejected (test_settlement_behavior.ComplianceAndRoleTests.test_unknown_batch_rejected) ... ok
+test_viewer_cannot_submit (test_settlement_behavior.ComplianceAndRoleTests.test_viewer_cannot_submit) ... ok
+test_export_name_adds_json_suffix (test_settlement_behavior.ExportTokenRedactTests.test_export_name_adds_json_suffix) ... ok
+test_export_name_rejects_traversal (test_settlement_behavior.ExportTokenRedactTests.test_export_name_rejects_traversal) ... ok
+test_redact_masks_credential_fields_only (test_settlement_behavior.ExportTokenRedactTests.test_redact_masks_credential_fields_only) ... ok
+test_token_check (test_settlement_behavior.ExportTokenRedactTests.test_token_check) ... ok
+test_canonical_payload_is_order_independent (test_settlement_behavior.HappyPathTests.test_canonical_payload_is_order_independent) ... ok
+test_cli_seed_workflow_is_deterministic (test_settlement_behavior.HappyPathTests.test_cli_seed_workflow_is_deterministic) ... ok
+test_full_workflow_moves_money_once (test_settlement_behavior.HappyPathTests.test_full_workflow_moves_money_once) ... ok
+test_receipt_shape (test_settlement_behavior.HappyPathTests.test_receipt_shape) ... ok
+test_snapshot_and_digest_are_deterministic (test_settlement_behavior.HappyPathTests.test_snapshot_and_digest_are_deterministic) ... ok
+test_duplicate_batch_id_rejected (test_settlement_behavior.ReplayAndIdempotencyTests.test_duplicate_batch_id_rejected) ... ok
+test_idempotency_key_reuse_with_different_batch_rejected (test_settlement_behavior.ReplayAndIdempotencyTests.test_idempotency_key_reuse_with_different_batch_rejected) ... ok
+test_idempotent_resubmit_after_settle_moves_no_funds (test_settlement_behavior.ReplayAndIdempotencyTests.test_idempotent_resubmit_after_settle_moves_no_funds) ... ok
+test_idempotent_resubmit_returns_duplicate (test_settlement_behavior.ReplayAndIdempotencyTests.test_idempotent_resubmit_returns_duplicate) ... ok
+test_nonce_going_backwards_rejected (test_settlement_behavior.ReplayAndIdempotencyTests.test_nonce_going_backwards_rejected) ... ok
+test_nonce_is_scoped_per_sender (test_settlement_behavior.ReplayAndIdempotencyTests.test_nonce_is_scoped_per_sender) ... ok
+test_nonce_replay_with_new_batch_rejected (test_settlement_behavior.ReplayAndIdempotencyTests.test_nonce_replay_with_new_batch_rejected) ... ok
+test_empty_signature_rejected (test_settlement_behavior.SignatureTests.test_empty_signature_rejected) ... ok
+test_forged_signature_rejected (test_settlement_behavior.SignatureTests.test_forged_signature_rejected) ... ok
+test_rejected_submit_leaves_no_trace (test_settlement_behavior.SignatureTests.test_rejected_submit_leaves_no_trace) ... ok
+test_signature_for_other_amount_rejected (test_settlement_behavior.SignatureTests.test_signature_for_other_amount_rejected) ... ok
+test_unknown_key_id_rejected (test_settlement_behavior.SignatureTests.test_unknown_key_id_rejected) ... ok
+test_wrong_key_rejected (test_settlement_behavior.SignatureTests.test_wrong_key_rejected) ... ok
+test_double_approve_rejected (test_settlement_behavior.StateMachineAndMoneyTests.test_double_approve_rejected) ... ok
+test_double_settle_rejected_and_funds_move_once (test_settlement_behavior.StateMachineAndMoneyTests.test_double_settle_rejected_and_funds_move_once) ... ok
+test_exact_balance_settles_to_zero (test_settlement_behavior.StateMachineAndMoneyTests.test_exact_balance_settles_to_zero) ... ok
+test_fee_rejects_float_inputs (test_settlement_behavior.StateMachineAndMoneyTests.test_fee_rejects_float_inputs) ... ok
+test_fee_rounds_up_to_next_minor_unit (test_settlement_behavior.StateMachineAndMoneyTests.test_fee_rounds_up_to_next_minor_unit) ... ok
+test_insufficient_balance_rejected_without_changes (test_settlement_behavior.StateMachineAndMoneyTests.test_insufficient_balance_rejected_without_changes) ... ok
+test_settle_before_approve_rejected (test_settlement_behavior.StateMachineAndMoneyTests.test_settle_before_approve_rejected) ... ok
+test_zero_fee_engine_credits_full_amount (test_settlement_behavior.StateMachineAndMoneyTests.test_zero_fee_engine_credits_full_amount) ... ok
+test_amount_above_cap_rejected (test_settlement_behavior.ValidationTests.test_amount_above_cap_rejected) ... ok
+test_bad_account_name_rejected (test_settlement_behavior.ValidationTests.test_bad_account_name_rejected) ... ok
+test_bool_amount_rejected (test_settlement_behavior.ValidationTests.test_bool_amount_rejected) ... ok
+test_float_amount_rejected (test_settlement_behavior.ValidationTests.test_float_amount_rejected) ... ok
+test_float_nonce_rejected (test_settlement_behavior.ValidationTests.test_float_nonce_rejected) ... ok
+test_missing_field_rejected (test_settlement_behavior.ValidationTests.test_missing_field_rejected) ... ok
+test_negative_amount_rejected (test_settlement_behavior.ValidationTests.test_negative_amount_rejected) ... ok
+test_non_positive_nonce_rejected (test_settlement_behavior.ValidationTests.test_non_positive_nonce_rejected) ... ok
+test_sender_equals_recipient_rejected (test_settlement_behavior.ValidationTests.test_sender_equals_recipient_rejected) ... ok
+test_string_amount_rejected (test_settlement_behavior.ValidationTests.test_string_amount_rejected) ... ok
+test_unknown_field_rejected (test_settlement_behavior.ValidationTests.test_unknown_field_rejected) ... ok
+test_unsupported_asset_rejected (test_settlement_behavior.ValidationTests.test_unsupported_asset_rejected) ... ok
+test_zero_amount_rejected (test_settlement_behavior.ValidationTests.test_zero_amount_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 69 tests
+
+OK

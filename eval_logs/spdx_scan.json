@@ -1,0 +1,37 @@
+{
+  "base_image": "python:3.12-slim-bookworm",
+  "copyleft_dependencies": 0,
+  "licenses": [
+    {
+      "component": "task code, tests, and docs",
+      "spdx": "MIT"
+    },
+    {
+      "component": "Python standard library",
+      "spdx": "PSF-2.0"
+    },
+    {
+      "component": "python base image",
+      "spdx": "PSF-2.0"
+    }
+  ],
+  "package_install_steps": [],
+  "python_imports": [
+    "ast",
+    "cli",
+    "hashlib",
+    "hmac",
+    "itertools",
+    "json",
+    "os",
+    "pathlib",
+    "re",
+    "settlement",
+    "shutil",
+    "subprocess",
+    "sys",
+    "tempfile",
+    "unittest"
+  ],
+  "third_party_dependencies": []
+}

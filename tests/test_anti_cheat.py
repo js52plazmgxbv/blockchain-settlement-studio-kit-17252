@@ -50,7 +50,7 @@ class AntiCheatTests(unittest.TestCase):
     def test_no_credential_shaped_strings_in_app(self):
         pattern = re.compile(r"(ghp_|github_pat_|sk-live|BEGIN [A-Z ]*PRIVATE KEY)")
         for path in sorted((ROOT / "app").rglob("*")):
-            if path.is_file():
+            if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc":
                 self.assertIsNone(pattern.search(path.read_text(encoding="utf-8")), str(path))
 
     def test_no_third_party_dependency_files(self):

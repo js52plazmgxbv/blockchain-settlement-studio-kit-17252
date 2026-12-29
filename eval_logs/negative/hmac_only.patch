@@ -1,0 +1,12 @@
+--- a/app/settlement.py
++++ b/app/settlement.py
+@@ -98,6 +98,9 @@
+ 
+     def submit(self, batch, signature, key_id, actor):
+         """Accept a signed settlement batch and return its receipt."""
++        expected = sign_payload(self.signing_keys.get(key_id, b""), batch)
++        if signature != expected:
++            raise SettlementError("signature verification failed")
+         record = {field: batch.get(field) for field in BATCH_FIELDS}
+         record["status"] = "pending"
+         record["submitter"] = actor

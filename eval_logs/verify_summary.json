@@ -1,0 +1,26 @@
+{
+  "all_ok": true,
+  "alt_exit_code": 0,
+  "checks": {
+    "alt_passes": true,
+    "milestones_replay": true,
+    "mutation_threshold": true,
+    "negative_controls_rejected": true,
+    "nop_fails": true,
+    "reference_passes": true,
+    "sha256_manifest": true,
+    "spdx_clean": true
+  },
+  "copyleft_dependencies": 0,
+  "milestones_passed": 4,
+  "milestones_total": 4,
+  "mutants_killed": 36,
+  "mutants_total": 36,
+  "mutation_kill_rate_percent": 100.0,
+  "negative_rejected": 4,
+  "negative_total": 4,
+  "nop_failing": 54,
+  "reference_exit_code": 0,
+  "sha256_entries": 49,
+  "tests_total": 69
+}

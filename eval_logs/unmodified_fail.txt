@@ -1,0 +1,528 @@
+scenario: unmodified baseline
+patch: none
+patch_applied: true
+exit_code: 1
+test_alt_patch_has_no_seed_answers (test_anti_cheat.AntiCheatTests.test_alt_patch_has_no_seed_answers) ... ok
+test_app_has_no_network_or_process_calls (test_anti_cheat.AntiCheatTests.test_app_has_no_network_or_process_calls) ... ok
+test_compose_mounts_only_app_and_no_network (test_anti_cheat.AntiCheatTests.test_compose_mounts_only_app_and_no_network) ... ok
+test_dockerfile_copies_only_app (test_anti_cheat.AntiCheatTests.test_dockerfile_copies_only_app) ... ok
+test_no_credential_shaped_strings_in_app (test_anti_cheat.AntiCheatTests.test_no_credential_shaped_strings_in_app) ... ok
+test_no_third_party_dependency_files (test_anti_cheat.AntiCheatTests.test_no_third_party_dependency_files) ... ok
+test_solution_patch_has_no_seed_answers (test_anti_cheat.AntiCheatTests.test_solution_patch_has_no_seed_answers) ... ok
+test_audit_chain_links_entries (test_settlement_behavior.AuditAndRotationTests.test_audit_chain_links_entries) ... FAIL
+test_audit_entries_are_copies (test_settlement_behavior.AuditAndRotationTests.test_audit_entries_are_copies) ... ok
+test_key_rotation_retires_old_key (test_settlement_behavior.AuditAndRotationTests.test_key_rotation_retires_old_key) ... FAIL
+test_rotation_rejects_reused_key_id (test_settlement_behavior.AuditAndRotationTests.test_rotation_rejects_reused_key_id) ... FAIL
+test_rotation_rejects_short_key (test_settlement_behavior.AuditAndRotationTests.test_rotation_rejects_short_key) ... FAIL
+test_rotation_rejects_unknown_old_key (test_settlement_behavior.AuditAndRotationTests.test_rotation_rejects_unknown_old_key) ... FAIL
+test_rotation_requires_approver (test_settlement_behavior.AuditAndRotationTests.test_rotation_requires_approver) ... FAIL
+test_tampered_audit_actor_breaks_chain (test_settlement_behavior.AuditAndRotationTests.test_tampered_audit_actor_breaks_chain) ... FAIL
+test_tampered_audit_amount_breaks_chain (test_settlement_behavior.AuditAndRotationTests.test_tampered_audit_amount_breaks_chain) ... FAIL
+test_approver_cannot_submit (test_settlement_behavior.ComplianceAndRoleTests.test_approver_cannot_submit) ... FAIL
+test_approver_must_differ_from_submitter (test_settlement_behavior.ComplianceAndRoleTests.test_approver_must_differ_from_submitter) ... FAIL
+test_auditor_cannot_settle (test_settlement_behavior.ComplianceAndRoleTests.test_auditor_cannot_settle) ... FAIL
+test_auditor_cannot_submit (test_settlement_behavior.ComplianceAndRoleTests.test_auditor_cannot_submit) ... FAIL
+test_blocked_recipient_rejected (test_settlement_behavior.ComplianceAndRoleTests.test_blocked_recipient_rejected) ... FAIL
+test_blocked_sender_rejected (test_settlement_behavior.ComplianceAndRoleTests.test_blocked_sender_rejected) ... FAIL
+test_operator_cannot_approve (test_settlement_behavior.ComplianceAndRoleTests.test_operator_cannot_approve) ... FAIL
+test_unknown_actor_cannot_submit (test_settlement_behavior.ComplianceAndRoleTests.test_unknown_actor_cannot_submit) ... FAIL
+test_unknown_batch_rejected (test_settlement_behavior.ComplianceAndRoleTests.test_unknown_batch_rejected) ... ok
+test_viewer_cannot_submit (test_settlement_behavior.ComplianceAndRoleTests.test_viewer_cannot_submit) ... FAIL
+test_export_name_adds_json_suffix (test_settlement_behavior.ExportTokenRedactTests.test_export_name_adds_json_suffix) ... FAIL
+test_export_name_rejects_traversal (test_settlement_behavior.ExportTokenRedactTests.test_export_name_rejects_traversal) ... FAIL
+test_redact_masks_credential_fields_only (test_settlement_behavior.ExportTokenRedactTests.test_redact_masks_credential_fields_only) ... FAIL
+test_token_check (test_settlement_behavior.ExportTokenRedactTests.test_token_check) ... FAIL
+test_canonical_payload_is_order_independent (test_settlement_behavior.HappyPathTests.test_canonical_payload_is_order_independent) ... ok
+test_cli_seed_workflow_is_deterministic (test_settlement_behavior.HappyPathTests.test_cli_seed_workflow_is_deterministic) ... FAIL
+test_full_workflow_moves_money_once (test_settlement_behavior.HappyPathTests.test_full_workflow_moves_money_once) ... ok
+test_receipt_shape (test_settlement_behavior.HappyPathTests.test_receipt_shape) ... ok
+test_snapshot_and_digest_are_deterministic (test_settlement_behavior.HappyPathTests.test_snapshot_and_digest_are_deterministic) ... FAIL
+test_duplicate_batch_id_rejected (test_settlement_behavior.ReplayAndIdempotencyTests.test_duplicate_batch_id_rejected) ... FAIL
+test_idempotency_key_reuse_with_different_batch_rejected (test_settlement_behavior.ReplayAndIdempotencyTests.test_idempotency_key_reuse_with_different_batch_rejected) ... FAIL
+test_idempotent_resubmit_after_settle_moves_no_funds (test_settlement_behavior.ReplayAndIdempotencyTests.test_idempotent_resubmit_after_settle_moves_no_funds) ... FAIL
+test_idempotent_resubmit_returns_duplicate (test_settlement_behavior.ReplayAndIdempotencyTests.test_idempotent_resubmit_returns_duplicate) ... FAIL
+test_nonce_going_backwards_rejected (test_settlement_behavior.ReplayAndIdempotencyTests.test_nonce_going_backwards_rejected) ... FAIL
+test_nonce_is_scoped_per_sender (test_settlement_behavior.ReplayAndIdempotencyTests.test_nonce_is_scoped_per_sender) ... ok
+test_nonce_replay_with_new_batch_rejected (test_settlement_behavior.ReplayAndIdempotencyTests.test_nonce_replay_with_new_batch_rejected) ... FAIL
+test_empty_signature_rejected (test_settlement_behavior.SignatureTests.test_empty_signature_rejected) ... FAIL
+test_forged_signature_rejected (test_settlement_behavior.SignatureTests.test_forged_signature_rejected) ... FAIL
+test_rejected_submit_leaves_no_trace (test_settlement_behavior.SignatureTests.test_rejected_submit_leaves_no_trace) ... FAIL
+test_signature_for_other_amount_rejected (test_settlement_behavior.SignatureTests.test_signature_for_other_amount_rejected) ... FAIL
+test_unknown_key_id_rejected (test_settlement_behavior.SignatureTests.test_unknown_key_id_rejected) ... FAIL
+test_wrong_key_rejected (test_settlement_behavior.SignatureTests.test_wrong_key_rejected) ... FAIL
+test_double_approve_rejected (test_settlement_behavior.StateMachineAndMoneyTests.test_double_approve_rejected) ... FAIL
+test_double_settle_rejected_and_funds_move_once (test_settlement_behavior.StateMachineAndMoneyTests.test_double_settle_rejected_and_funds_move_once) ... FAIL
+test_exact_balance_settles_to_zero (test_settlement_behavior.StateMachineAndMoneyTests.test_exact_balance_settles_to_zero) ... ok
+test_fee_rejects_float_inputs (test_settlement_behavior.StateMachineAndMoneyTests.test_fee_rejects_float_inputs) ... FAIL
+test_fee_rounds_up_to_next_minor_unit (test_settlement_behavior.StateMachineAndMoneyTests.test_fee_rounds_up_to_next_minor_unit) ... FAIL
+test_insufficient_balance_rejected_without_changes (test_settlement_behavior.StateMachineAndMoneyTests.test_insufficient_balance_rejected_without_changes) ... FAIL
+test_settle_before_approve_rejected (test_settlement_behavior.StateMachineAndMoneyTests.test_settle_before_approve_rejected) ... FAIL
+test_zero_fee_engine_credits_full_amount (test_settlement_behavior.StateMachineAndMoneyTests.test_zero_fee_engine_credits_full_amount) ... ok
+test_amount_above_cap_rejected (test_settlement_behavior.ValidationTests.test_amount_above_cap_rejected) ... FAIL
+test_bad_account_name_rejected (test_settlement_behavior.ValidationTests.test_bad_account_name_rejected) ... FAIL
+test_bool_amount_rejected (test_settlement_behavior.ValidationTests.test_bool_amount_rejected) ... FAIL
+test_float_amount_rejected (test_settlement_behavior.ValidationTests.test_float_amount_rejected) ... FAIL
+test_float_nonce_rejected (test_settlement_behavior.ValidationTests.test_float_nonce_rejected) ... FAIL
+test_missing_field_rejected (test_settlement_behavior.ValidationTests.test_missing_field_rejected) ... FAIL
+test_negative_amount_rejected (test_settlement_behavior.ValidationTests.test_negative_amount_rejected) ... FAIL
+test_non_positive_nonce_rejected (test_settlement_behavior.ValidationTests.test_non_positive_nonce_rejected) ... FAIL
+test_sender_equals_recipient_rejected (test_settlement_behavior.ValidationTests.test_sender_equals_recipient_rejected) ... FAIL
+test_string_amount_rejected (test_settlement_behavior.ValidationTests.test_string_amount_rejected) ... ERROR
+test_unknown_field_rejected (test_settlement_behavior.ValidationTests.test_unknown_field_rejected) ... FAIL
+test_unsupported_asset_rejected (test_settlement_behavior.ValidationTests.test_unsupported_asset_rejected) ... FAIL
+test_zero_amount_rejected (test_settlement_behavior.ValidationTests.test_zero_amount_rejected) ... FAIL
+
+======================================================================
+ERROR: test_string_amount_rejected (test_settlement_behavior.ValidationTests.test_string_amount_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 222, in test_string_amount_rejected
+    self.submit(self.batch(amount_minor="1000"))
+  File "<repo>/tests/test_settlement_behavior.py", line 67, in submit
+    return self.engine.submit(batch, sig, key_id, actor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/app/settlement.py", line 104, in submit
+    record["fee_minor"] = compute_fee(record["amount_minor"], self.fee_bps)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/app/settlement.py", line 43, in compute_fee
+    return int(amount_minor * fee_bps / 10000)
+               ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+TypeError: unsupported operand type(s) for /: 'str' and 'int'
+
+======================================================================
+FAIL: test_audit_chain_links_entries (test_settlement_behavior.AuditAndRotationTests.test_audit_chain_links_entries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 386, in test_audit_chain_links_entries
+    self.assertEqual(entries[0]["prev_hash"], "genesis")
+AssertionError: '' != 'genesis'
++ genesis
+
+
+======================================================================
+FAIL: test_key_rotation_retires_old_key (test_settlement_behavior.AuditAndRotationTests.test_key_rotation_retires_old_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 411, in test_key_rotation_retires_old_key
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_rotation_rejects_reused_key_id (test_settlement_behavior.AuditAndRotationTests.test_rotation_rejects_reused_key_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 426, in test_rotation_rejects_reused_key_id
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_rotation_rejects_short_key (test_settlement_behavior.AuditAndRotationTests.test_rotation_rejects_short_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 422, in test_rotation_rejects_short_key
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_rotation_rejects_unknown_old_key (test_settlement_behavior.AuditAndRotationTests.test_rotation_rejects_unknown_old_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 431, in test_rotation_rejects_unknown_old_key
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_rotation_requires_approver (test_settlement_behavior.AuditAndRotationTests.test_rotation_requires_approver)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 417, in test_rotation_requires_approver
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_tampered_audit_actor_breaks_chain (test_settlement_behavior.AuditAndRotationTests.test_tampered_audit_actor_breaks_chain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 399, in test_tampered_audit_actor_breaks_chain
+    self.assertFalse(self.engine.verify_audit_chain())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_tampered_audit_amount_breaks_chain (test_settlement_behavior.AuditAndRotationTests.test_tampered_audit_amount_breaks_chain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 394, in test_tampered_audit_amount_breaks_chain
+    self.assertFalse(self.engine.verify_audit_chain())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_approver_cannot_submit (test_settlement_behavior.ComplianceAndRoleTests.test_approver_cannot_submit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 291, in test_approver_cannot_submit
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_approver_must_differ_from_submitter (test_settlement_behavior.ComplianceAndRoleTests.test_approver_must_differ_from_submitter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 298, in test_approver_must_differ_from_submitter
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_auditor_cannot_settle (test_settlement_behavior.ComplianceAndRoleTests.test_auditor_cannot_settle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 305, in test_auditor_cannot_settle
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_auditor_cannot_submit (test_settlement_behavior.ComplianceAndRoleTests.test_auditor_cannot_submit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 277, in test_auditor_cannot_submit
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_blocked_recipient_rejected (test_settlement_behavior.ComplianceAndRoleTests.test_blocked_recipient_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 269, in test_blocked_recipient_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_blocked_sender_rejected (test_settlement_behavior.ComplianceAndRoleTests.test_blocked_sender_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 264, in test_blocked_sender_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_operator_cannot_approve (test_settlement_behavior.ComplianceAndRoleTests.test_operator_cannot_approve)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 287, in test_operator_cannot_approve
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_unknown_actor_cannot_submit (test_settlement_behavior.ComplianceAndRoleTests.test_unknown_actor_cannot_submit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 281, in test_unknown_actor_cannot_submit
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_viewer_cannot_submit (test_settlement_behavior.ComplianceAndRoleTests.test_viewer_cannot_submit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 273, in test_viewer_cannot_submit
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_export_name_adds_json_suffix (test_settlement_behavior.ExportTokenRedactTests.test_export_name_adds_json_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 438, in test_export_name_adds_json_suffix
+    self.assertEqual(safe_export_name("daily-report"), "daily-report.json")
+AssertionError: 'daily-report' != 'daily-report.json'
+- daily-report
++ daily-report.json
+?             +++++
+
+
+======================================================================
+FAIL: test_export_name_rejects_traversal (test_settlement_behavior.ExportTokenRedactTests.test_export_name_rejects_traversal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 444, in test_export_name_rejects_traversal
+    with self.assertRaises(SettlementError, msg=bad):
+AssertionError: SettlementError not raised : ../etc/passwd
+
+======================================================================
+FAIL: test_redact_masks_credential_fields_only (test_settlement_behavior.ExportTokenRedactTests.test_redact_masks_credential_fields_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 465, in test_redact_masks_credential_fields_only
+    self.assertEqual(cleaned["api_token"], "***")
+AssertionError: 'tok-value' != '***'
+- tok-value
++ ***
+
+
+======================================================================
+FAIL: test_token_check (test_settlement_behavior.ExportTokenRedactTests.test_token_check)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 450, in test_token_check
+    self.assertFalse(verify_api_token("", ""))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_cli_seed_workflow_is_deterministic (test_settlement_behavior.HappyPathTests.test_cli_seed_workflow_is_deterministic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 116, in test_cli_seed_workflow_is_deterministic
+    self.assertEqual(first["snapshot"]["balances"]["fee_vault"], 826)
+AssertionError: 825 != 826
+
+======================================================================
+FAIL: test_snapshot_and_digest_are_deterministic (test_settlement_behavior.HappyPathTests.test_snapshot_and_digest_are_deterministic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 105, in test_snapshot_and_digest_are_deterministic
+    self.assertTrue(snap["audit_head"])
+AssertionError: '' is not true
+
+======================================================================
+FAIL: test_duplicate_batch_id_rejected (test_settlement_behavior.ReplayAndIdempotencyTests.test_duplicate_batch_id_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 199, in test_duplicate_batch_id_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_idempotency_key_reuse_with_different_batch_rejected (test_settlement_behavior.ReplayAndIdempotencyTests.test_idempotency_key_reuse_with_different_batch_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 192, in test_idempotency_key_reuse_with_different_batch_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_idempotent_resubmit_after_settle_moves_no_funds (test_settlement_behavior.ReplayAndIdempotencyTests.test_idempotent_resubmit_after_settle_moves_no_funds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 183, in test_idempotent_resubmit_after_settle_moves_no_funds
+    self.assertTrue(again["duplicate"])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_idempotent_resubmit_returns_duplicate (test_settlement_behavior.ReplayAndIdempotencyTests.test_idempotent_resubmit_returns_duplicate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 174, in test_idempotent_resubmit_returns_duplicate
+    self.assertTrue(again["duplicate"])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_nonce_going_backwards_rejected (test_settlement_behavior.ReplayAndIdempotencyTests.test_nonce_going_backwards_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 160, in test_nonce_going_backwards_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_nonce_replay_with_new_batch_rejected (test_settlement_behavior.ReplayAndIdempotencyTests.test_nonce_replay_with_new_batch_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 155, in test_nonce_replay_with_new_batch_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_empty_signature_rejected (test_settlement_behavior.SignatureTests.test_empty_signature_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 140, in test_empty_signature_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_forged_signature_rejected (test_settlement_behavior.SignatureTests.test_forged_signature_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 122, in test_forged_signature_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_rejected_submit_leaves_no_trace (test_settlement_behavior.SignatureTests.test_rejected_submit_leaves_no_trace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 145, in test_rejected_submit_leaves_no_trace
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_signature_for_other_amount_rejected (test_settlement_behavior.SignatureTests.test_signature_for_other_amount_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 128, in test_signature_for_other_amount_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_unknown_key_id_rejected (test_settlement_behavior.SignatureTests.test_unknown_key_id_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 136, in test_unknown_key_id_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_wrong_key_rejected (test_settlement_behavior.SignatureTests.test_wrong_key_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 132, in test_wrong_key_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_double_approve_rejected (test_settlement_behavior.StateMachineAndMoneyTests.test_double_approve_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 334, in test_double_approve_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_double_settle_rejected_and_funds_move_once (test_settlement_behavior.StateMachineAndMoneyTests.test_double_settle_rejected_and_funds_move_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 326, in test_double_settle_rejected_and_funds_move_once
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_fee_rejects_float_inputs (test_settlement_behavior.StateMachineAndMoneyTests.test_fee_rejects_float_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 360, in test_fee_rejects_float_inputs
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_fee_rounds_up_to_next_minor_unit (test_settlement_behavior.StateMachineAndMoneyTests.test_fee_rounds_up_to_next_minor_unit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 354, in test_fee_rounds_up_to_next_minor_unit
+    self.assertEqual(compute_fee(80001, 25), 201)
+AssertionError: 200 != 201
+
+======================================================================
+FAIL: test_insufficient_balance_rejected_without_changes (test_settlement_behavior.StateMachineAndMoneyTests.test_insufficient_balance_rejected_without_changes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 342, in test_insufficient_balance_rejected_without_changes
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_settle_before_approve_rejected (test_settlement_behavior.StateMachineAndMoneyTests.test_settle_before_approve_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 319, in test_settle_before_approve_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_amount_above_cap_rejected (test_settlement_behavior.ValidationTests.test_amount_above_cap_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 225, in test_amount_above_cap_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_bad_account_name_rejected (test_settlement_behavior.ValidationTests.test_bad_account_name_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 237, in test_bad_account_name_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_bool_amount_rejected (test_settlement_behavior.ValidationTests.test_bool_amount_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 217, in test_bool_amount_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_float_amount_rejected (test_settlement_behavior.ValidationTests.test_float_amount_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 213, in test_float_amount_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_float_nonce_rejected (test_settlement_behavior.ValidationTests.test_float_nonce_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 257, in test_float_nonce_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_missing_field_rejected (test_settlement_behavior.ValidationTests.test_missing_field_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 243, in test_missing_field_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_negative_amount_rejected (test_settlement_behavior.ValidationTests.test_negative_amount_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 205, in test_negative_amount_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_non_positive_nonce_rejected (test_settlement_behavior.ValidationTests.test_non_positive_nonce_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 253, in test_non_positive_nonce_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_sender_equals_recipient_rejected (test_settlement_behavior.ValidationTests.test_sender_equals_recipient_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 233, in test_sender_equals_recipient_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_unknown_field_rejected (test_settlement_behavior.ValidationTests.test_unknown_field_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 249, in test_unknown_field_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_unsupported_asset_rejected (test_settlement_behavior.ValidationTests.test_unsupported_asset_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 229, in test_unsupported_asset_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+======================================================================
+FAIL: test_zero_amount_rejected (test_settlement_behavior.ValidationTests.test_zero_amount_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 209, in test_zero_amount_rejected
+    with self.assertRaises(SettlementError):
+AssertionError: SettlementError not raised
+
+----------------------------------------------------------------------
+Ran 69 tests
+
+FAILED (failures=53, errors=1)

@@ -1,0 +1,34 @@
+{
+  "all_passed": true,
+  "checkpoints_present": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true
+  },
+  "dag_acyclic": true,
+  "milestones": [
+    {
+      "evidence": "baseline fails 54 of 69 tests",
+      "id": "M1",
+      "passed": true
+    },
+    {
+      "evidence": "reference patch passes 69 tests",
+      "id": "M2",
+      "passed": true
+    },
+    {
+      "evidence": "alternative passes, 4 of 4 negative controls rejected",
+      "id": "M3",
+      "passed": true
+    },
+    {
+      "evidence": "mutation kill rate 100.0 percent, copyleft 0, manifest present true",
+      "id": "M4",
+      "passed": true
+    }
+  ],
+  "passed": 4,
+  "total": 4
+}

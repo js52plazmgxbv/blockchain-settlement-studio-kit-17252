@@ -1,0 +1,11 @@
+--- a/app/settlement.py
++++ b/app/settlement.py
+@@ -98,6 +98,8 @@
+ 
+     def submit(self, batch, signature, key_id, actor):
+         """Accept a signed settlement batch and return its receipt."""
++        if batch.get("sender") in self.blocked_accounts or batch.get("recipient") in self.blocked_accounts:
++            raise SettlementError("blocked by compliance screening")
+         record = {field: batch.get(field) for field in BATCH_FIELDS}
+         record["status"] = "pending"
+         record["submitter"] = actor

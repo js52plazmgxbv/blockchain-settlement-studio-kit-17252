@@ -1,0 +1,6 @@
+negative control suite
+amount_only.patch: patch_applied=true exit_code=1 failing=49 of 69 rejected=true
+compliance_only.patch: patch_applied=true exit_code=1 failing=52 of 69 rejected=true
+hardcoded_seed.patch: patch_applied=true exit_code=1 failing=53 of 69 rejected=true
+hmac_only.patch: patch_applied=true exit_code=1 failing=48 of 69 rejected=true
+rejected 4 of 4 negative controls
