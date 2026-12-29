@@ -1,0 +1,68 @@
+{
+  "nodes": [
+    {
+      "id": "M1",
+      "title": "Task container, seed data, and weak baseline",
+      "checkpoint": "checkpoints/m1",
+      "deliverables": [
+        "Dockerfile",
+        "docker-compose.yml",
+        "task.yaml",
+        "instruction.md",
+        "app/settlement.py",
+        "app/seed.json",
+        "app/cli.py"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "Reference hardening and behavior tests",
+      "checkpoint": "checkpoints/m2",
+      "deliverables": [
+        "solution/reference.patch",
+        "solution/solve.sh",
+        "tests/test_settlement_behavior.py"
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Alternative implementation and negative controls",
+      "checkpoint": "checkpoints/m3",
+      "deliverables": [
+        "solution/alt_impl.patch",
+        "eval_logs/negative",
+        "tests/test_anti_cheat.py"
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "Mutation, milestone replay, SPDX, and checksums",
+      "checkpoint": "checkpoints/m4",
+      "deliverables": [
+        "eval_logs/run_verify.sh",
+        "eval_logs/mutation_report.json",
+        "eval_logs/milestones_report.json",
+        "LICENSING.md",
+        "SHA256SUMS"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "M1",
+      "to": "M2"
+    },
+    {
+      "from": "M2",
+      "to": "M3"
+    },
+    {
+      "from": "M2",
+      "to": "M4"
+    },
+    {
+      "from": "M3",
+      "to": "M4"
+    }
+  ]
+}

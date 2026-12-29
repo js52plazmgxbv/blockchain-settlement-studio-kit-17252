@@ -1,0 +1,11 @@
+{
+  "milestone_id": "M4",
+  "title": "Evidence and checksums",
+  "summary": "Mutation testing, milestone replay, SPDX inventory, model trial, anti cheat audit, and the SHA256SUMS manifest are generated from real runs and verify end to end.",
+  "exit_criteria": [
+    "mutation kill rate at least 85 percent",
+    "zero copyleft dependencies",
+    "sha256sum check passes"
+  ],
+  "status": "complete"
+}

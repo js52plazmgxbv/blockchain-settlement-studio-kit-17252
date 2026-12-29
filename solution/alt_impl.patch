@@ -1,0 +1,380 @@
+--- a/app/settlement.py
++++ b/app/settlement.py
+@@ -1,171 +1,286 @@
+-"""Blockchain settlement intake service, baseline version.
++"""Alternative hardened settlement engine.
+ 
+-This module is the intentionally weak starting point for the hardening
+-task. The public API shape is final. The checks behind it are not.
+-All data handled here is synthetic and local to the process.
++Same external contract, different internals: records are dataclasses,
++fees go through Decimal with explicit ceiling rounding, and audit
++hashes are built from a pipe joined field string instead of JSON.
+ """
+ 
+ import hashlib
+ import hmac
+ import json
++from dataclasses import dataclass, field
++from decimal import Decimal, ROUND_CEILING
+ 
+ MAX_AMOUNT_MINOR = 10 ** 15
+ SUPPORTED_ASSETS = ("USDC", "USDT", "USD", "EUR")
+ FEE_ACCOUNT = "fee_vault"
+ BATCH_FIELDS = (
+-    "batch_id",
+-    "sender",
+-    "recipient",
+-    "amount_minor",
+-    "asset",
+-    "nonce",
+-    "idempotency_key",
++    "batch_id", "sender", "recipient", "amount_minor", "asset",
++    "nonce", "idempotency_key",
+ )
++ACCOUNT_CHARS = set("abcdefghijklmnopqrstuvwxyz0123456789_.-")
++REDACT_WORDS = ("secret", "token", "signature")
+ 
+ 
+ class SettlementError(ValueError):
+-    """Raised when a settlement request is rejected."""
++    pass
+ 
+ 
+ def canonical_payload(batch):
+-    """Return the deterministic bytes that a signature covers."""
+-    payload = {field: batch.get(field) for field in BATCH_FIELDS}
+-    return json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
++    ordered = [(name, batch.get(name)) for name in sorted(BATCH_FIELDS)]
++    return json.dumps(dict(ordered), sort_keys=True, separators=(",", ":")).encode()
+ 
+ 
+ def sign_payload(key, batch):
+-    """Return the hex HMAC SHA256 signature for a batch."""
+-    return hmac.new(key, canonical_payload(batch), hashlib.sha256).hexdigest()
++    mac = hmac.new(bytes(key), digestmod=hashlib.sha256)
++    mac.update(canonical_payload(batch))
++    return mac.hexdigest()
++
++
++def _is_int(value):
++    return type(value) is int
+ 
+ 
+ def compute_fee(amount_minor, fee_bps):
+-    """Return the settlement fee in minor units."""
+-    return int(amount_minor * fee_bps / 10000)
++    if not _is_int(amount_minor) or not _is_int(fee_bps):
++        raise SettlementError("fee inputs must be integers")
++    if amount_minor <= 0 or fee_bps < 0 or fee_bps > 10000:
++        raise SettlementError("fee inputs out of range")
++    raw = (Decimal(amount_minor) * Decimal(fee_bps)) / Decimal(10000)
++    return int(raw.quantize(Decimal("1"), rounding=ROUND_CEILING))
+ 
+ 
+ def safe_export_name(name):
+-    """Return a file name for an exported settlement report."""
+-    return name
++    if type(name) is not str or name == "":
++        raise SettlementError("bad export name")
++    if any(part in name for part in ("/", "\\", "..")):
++        raise SettlementError("export name contains a path")
++    allowed = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-")
++    if name[0] in ".-" or any(ch not in allowed for ch in name):
++        raise SettlementError("export name has unsupported characters")
++    return name if name.endswith(".json") else name + ".json"
+ 
+ 
+ def verify_api_token(provided, expected):
+-    """Return True when the presented token matches the expected one."""
+-    return provided == expected
++    if type(provided) is not str or type(expected) is not str:
++        return False
++    if len(provided) == 0 or len(expected) == 0:
++        return False
++    return hmac.compare_digest(provided.encode(), expected.encode())
+ 
+ 
+ def redact_record(record):
+-    """Return a copy of a log record that is safe to print."""
+-    return dict(record)
++    out = {}
++    for key in record:
++        name = str(key).lower()
++        out[key] = "***" if any(word in name for word in REDACT_WORDS) else record[key]
++    return out
++
++
++@dataclass
++class _Record:
++    fields: dict
++    status: str = "pending"
++    submitter: str = ""
++    fee_minor: int = 0
++    extra: dict = field(default_factory=dict)
++
++    def public(self):
++        data = dict(self.fields)
++        data["status"] = self.status
++        data["submitter"] = self.submitter
++        data["fee_minor"] = self.fee_minor
++        return data
+ 
+ 
+ class SettlementEngine:
+-    """In memory settlement workflow: submit, approve, settle, audit."""
+-
+     def __init__(self, signing_keys=None, blocked_accounts=None, roles=None,
+                  balances=None, fee_bps=25):
+-        self.signing_keys = dict(signing_keys or {})
+-        self.blocked_accounts = set(blocked_accounts or ())
++        if not _is_int(fee_bps) or fee_bps < 0 or fee_bps > 10000:
++            raise SettlementError("fee_bps out of range")
++        self.keys = {k: bytes(v) for k, v in (signing_keys or {}).items()}
++        self.retired = set()
++        self.blocked = set(blocked_accounts or [])
+         self.roles = dict(roles or {})
+         self.balances = dict(balances or {})
+         self.fee_bps = fee_bps
+-        self.batches = {}
++        self.records = {}
++        self.by_idempotency = {}
++        self.nonces = {}
+         self.audit = []
+ 
+-    def _audit(self, event, batch_id, actor, amount_minor):
++    @property
++    def batches(self):
++        return {bid: rec.public() for bid, rec in self.records.items()}
++
++    def _check_account(self, value, label):
++        ok = (
++            type(value) is str and 3 <= len(value) <= 32
++            and value[0].islower() or (type(value) is str and value[:1].isdigit())
++        )
++        if type(value) is not str or not (3 <= len(value) <= 32):
++            raise SettlementError(label + " invalid")
++        if value[0] in "_.-" or any(ch not in ACCOUNT_CHARS for ch in value):
++            raise SettlementError(label + " invalid")
++        return ok
++
++    def _validate(self, batch):
++        if type(batch) is not dict or sorted(batch) != sorted(BATCH_FIELDS):
++            raise SettlementError("batch shape invalid")
++        for name in ("batch_id", "idempotency_key"):
++            if type(batch[name]) is not str or not 1 <= len(batch[name]) <= 64:
++                raise SettlementError(name + " invalid")
++        self._check_account(batch["sender"], "sender")
++        self._check_account(batch["recipient"], "recipient")
++        if batch["sender"] == batch["recipient"]:
++            raise SettlementError("sender equals recipient")
++        if not _is_int(batch["amount_minor"]):
++            raise SettlementError("amount must be integer minor units")
++        if not 1 <= batch["amount_minor"] <= MAX_AMOUNT_MINOR:
++            raise SettlementError("amount out of range")
++        if batch["asset"] not in SUPPORTED_ASSETS:
++            raise SettlementError("asset unsupported")
++        if not _is_int(batch["nonce"]) or batch["nonce"] < 1:
++            raise SettlementError("nonce invalid")
++
++    def _digest_entry(self, seq, event, batch_id, actor, amount, prev):
++        joined = "|".join([str(seq), event, batch_id, actor, str(amount), prev])
++        return hashlib.sha256(joined.encode()).hexdigest()
++
++    def _append_audit(self, event, batch_id, actor, amount):
++        seq = len(self.audit) + 1
++        prev = self.audit[-1]["hash"] if self.audit else "genesis"
+         entry = {
+-            "seq": len(self.audit) + 1,
+-            "event": event,
+-            "batch_id": batch_id,
+-            "actor": actor,
+-            "amount_minor": amount_minor,
+-            "prev_hash": "",
+-            "hash": "",
++            "seq": seq, "event": event, "batch_id": batch_id, "actor": actor,
++            "amount_minor": amount, "prev_hash": prev,
++            "hash": self._digest_entry(seq, event, batch_id, actor, amount, prev),
+         }
+         self.audit.append(entry)
+-        return entry
+ 
+-    def _receipt(self, record, duplicate=False):
++    def _receipt(self, rec, duplicate=False):
++        f = rec.fields
+         return {
+-            "batch_id": record["batch_id"],
+-            "status": record["status"],
+-            "sender": record["sender"],
+-            "recipient": record["recipient"],
+-            "amount_minor": record["amount_minor"],
+-            "fee_minor": record["fee_minor"],
+-            "asset": record["asset"],
+-            "duplicate": duplicate,
++            "batch_id": f["batch_id"], "status": rec.status, "sender": f["sender"],
++            "recipient": f["recipient"], "amount_minor": f["amount_minor"],
++            "fee_minor": rec.fee_minor, "asset": f["asset"], "duplicate": duplicate,
+         }
+ 
+     def submit(self, batch, signature, key_id, actor):
+-        """Accept a signed settlement batch and return its receipt."""
+-        record = {field: batch.get(field) for field in BATCH_FIELDS}
+-        record["status"] = "pending"
+-        record["submitter"] = actor
+-        record["fee_minor"] = compute_fee(record["amount_minor"], self.fee_bps)
+-        self.batches[record["batch_id"]] = record
+-        self._audit("submitted", record["batch_id"], actor, record["amount_minor"])
+-        return self._receipt(record)
++        if self.roles.get(actor) != "operator":
++            raise SettlementError("submit requires operator")
++        self._validate(batch)
++        if key_id in self.retired or key_id not in self.keys:
++            raise SettlementError("key not active")
++        wanted = sign_payload(self.keys[key_id], batch)
++        if type(signature) is not str or not hmac.compare_digest(signature, wanted):
++            raise SettlementError("bad signature")
++        seen = self.by_idempotency.get(batch["idempotency_key"])
++        if seen is not None:
++            old_batch, old_id = seen
++            if canonical_payload(old_batch) != canonical_payload(batch):
++                raise SettlementError("idempotency conflict")
++            return self._receipt(self.records[old_id], duplicate=True)
++        if batch["batch_id"] in self.records:
++            raise SettlementError("duplicate batch id")
++        if batch["sender"] in self.blocked or batch["recipient"] in self.blocked:
++            raise SettlementError("compliance block")
++        if batch["nonce"] <= self.nonces.get(batch["sender"], 0):
++            raise SettlementError("nonce replay")
++        rec = _Record(
++            fields={name: batch[name] for name in BATCH_FIELDS},
++            submitter=actor,
++            fee_minor=compute_fee(batch["amount_minor"], self.fee_bps),
++        )
++        self.records[batch["batch_id"]] = rec
++        self.by_idempotency[batch["idempotency_key"]] = (dict(batch), batch["batch_id"])
++        self.nonces[batch["sender"]] = batch["nonce"]
++        self._append_audit("submitted", batch["batch_id"], actor, batch["amount_minor"])
++        return self._receipt(rec)
++
++    def _get(self, batch_id):
++        rec = self.records.get(batch_id)
++        if rec is None:
++            raise SettlementError("unknown batch")
++        return rec
+ 
+     def approve(self, batch_id, actor):
+-        """Approve a pending batch."""
+-        record = self.batches.get(batch_id)
+-        if record is None:
+-            raise SettlementError("unknown batch")
+-        record["status"] = "approved"
+-        self._audit("approved", batch_id, actor, record["amount_minor"])
+-        return self._receipt(record)
++        if self.roles.get(actor) != "approver":
++            raise SettlementError("approve requires approver")
++        rec = self._get(batch_id)
++        if rec.status != "pending":
++            raise SettlementError("not pending")
++        if actor == rec.submitter:
++            raise SettlementError("separation of duties")
++        rec.status = "approved"
++        self._append_audit("approved", batch_id, actor, rec.fields["amount_minor"])
++        return self._receipt(rec)
+ 
+     def settle(self, batch_id, actor):
+-        """Move funds for an approved batch."""
+-        record = self.batches.get(batch_id)
+-        if record is None:
+-            raise SettlementError("unknown batch")
+-        amount = record["amount_minor"]
+-        fee = record["fee_minor"]
+-        self.balances[record["sender"]] = self.balances.get(record["sender"], 0) - amount
+-        self.balances[record["recipient"]] = (
+-            self.balances.get(record["recipient"], 0) + amount - fee
+-        )
+-        self.balances[FEE_ACCOUNT] = self.balances.get(FEE_ACCOUNT, 0) + fee
+-        record["status"] = "settled"
+-        self._audit("settled", batch_id, actor, amount)
+-        return self._receipt(record)
++        if self.roles.get(actor) not in ("operator", "approver"):
++            raise SettlementError("settle role invalid")
++        rec = self._get(batch_id)
++        if rec.status != "approved":
++            raise SettlementError("not approved")
++        amount = rec.fields["amount_minor"]
++        sender = rec.fields["sender"]
++        recipient = rec.fields["recipient"]
++        if self.balances.get(sender, 0) < amount:
++            raise SettlementError("insufficient funds")
++        self.balances[sender] = self.balances.get(sender, 0) - amount
++        self.balances[recipient] = self.balances.get(recipient, 0) + amount - rec.fee_minor
++        self.balances[FEE_ACCOUNT] = self.balances.get(FEE_ACCOUNT, 0) + rec.fee_minor
++        rec.status = "settled"
++        self._append_audit("settled", batch_id, actor, amount)
++        return self._receipt(rec)
+ 
+     def get_batch(self, batch_id):
+-        record = self.batches.get(batch_id)
+-        if record is None:
+-            raise SettlementError("unknown batch")
+-        return dict(record)
++        return self._get(batch_id).public()
+ 
+     def balance(self, account):
+         return self.balances.get(account, 0)
+ 
+     def rotate_key(self, old_key_id, new_key_id, new_key, actor):
+-        """Add a replacement signing key."""
+-        self.signing_keys[new_key_id] = new_key
+-        self._audit("key_rotated", "", actor, 0)
++        if self.roles.get(actor) != "approver":
++            raise SettlementError("rotation requires approver")
++        if old_key_id not in self.keys or old_key_id in self.retired:
++            raise SettlementError("old key inactive")
++        if new_key_id in self.keys or new_key_id in self.retired:
++            raise SettlementError("new key id used")
++        if not isinstance(new_key, (bytes, bytearray)) or len(new_key) < 16:
++            raise SettlementError("new key too short")
++        self.keys.pop(old_key_id)
++        self.retired.add(old_key_id)
++        self.keys[new_key_id] = bytes(new_key)
++        self._append_audit("key_rotated", "", actor, 0)
+         return {"active_key_id": new_key_id, "retired_key_id": old_key_id}
+ 
+     def export_name(self, name):
+         return safe_export_name(name)
+ 
+     def audit_entries(self):
+-        return [dict(entry) for entry in self.audit]
++        return [dict(e) for e in self.audit]
+ 
+     def verify_audit_chain(self):
++        prev = "genesis"
++        for i, e in enumerate(self.audit, 1):
++            if e["seq"] != i or e["prev_hash"] != prev:
++                return False
++            calc = self._digest_entry(e["seq"], e["event"], e["batch_id"],
++                                      e["actor"], e["amount_minor"], e["prev_hash"])
++            if not hmac.compare_digest(e["hash"], calc):
++                return False
++            prev = e["hash"]
+         return True
+ 
+     def snapshot(self):
+         return {
+-            "balances": {name: self.balances[name] for name in sorted(self.balances)},
+-            "batches": {
+-                name: self.batches[name]["status"] for name in sorted(self.batches)
+-            },
++            "balances": dict(sorted(self.balances.items())),
++            "batches": {bid: self.records[bid].status for bid in sorted(self.records)},
+             "audit_head": self.audit[-1]["hash"] if self.audit else "",
+             "audit_len": len(self.audit),
+             "fee_bps": self.fee_bps,
+         }
+ 
+     def state_digest(self):
+-        raw = json.dumps(self.snapshot(), sort_keys=True, separators=(",", ":"))
+-        return hashlib.sha256(raw.encode("utf-8")).hexdigest()
++        blob = json.dumps(self.snapshot(), sort_keys=True, separators=(",", ":"))
++        return hashlib.sha256(blob.encode()).hexdigest()

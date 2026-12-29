@@ -1,0 +1,11 @@
+{
+  "milestone_id": "M1",
+  "title": "Container and fixtures",
+  "summary": "Dockerfile copies only app, compose mounts only app with no network, seed data is synthetic, baseline workflow runs and the behavior suite fails against it.",
+  "exit_criteria": [
+    "dockerfile copies only app",
+    "seed workflow runs offline",
+    "baseline fails behavior suite"
+  ],
+  "status": "complete"
+}

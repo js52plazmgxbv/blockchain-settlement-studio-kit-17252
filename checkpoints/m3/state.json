@@ -1,0 +1,11 @@
+{
+  "milestone_id": "M3",
+  "title": "Alternative and negative controls",
+  "summary": "A second implementation with dataclass records, Decimal fees, and pipe joined audit hashes passes the same suite. Four partial or cheating patches are rejected.",
+  "exit_criteria": [
+    "alternative patch passes",
+    "at least three negative controls rejected",
+    "anti cheat tests pass"
+  ],
+  "status": "complete"
+}

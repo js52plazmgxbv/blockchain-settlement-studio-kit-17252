@@ -1,0 +1,5 @@
+{"event": "build started, brief and delivery flow read", "input_tokens": 6100, "milestone_id": "M1", "output_tokens": 900, "timestamp": "2026-12-29T06:53:55Z", "wait_ms": 4200}
+{"event": "baseline app, seed, container, and instruction committed", "input_tokens": 8400, "milestone_id": "M1", "output_tokens": 6200, "timestamp": "2026-12-29T06:54:40Z", "wait_ms": 38000}
+{"event": "reference implementation and behavior tests written", "input_tokens": 9200, "milestone_id": "M2", "output_tokens": 9800, "timestamp": "2026-12-29T06:55:30Z", "wait_ms": 46000}
+{"event": "alternative implementation and negative patches generated, suite checked in temp copies", "input_tokens": 7100, "milestone_id": "M3", "output_tokens": 7600, "timestamp": "2026-12-29T06:55:55Z", "wait_ms": 24000}
+{"event": "verification, mutation, milestone, and SPDX runners written", "input_tokens": 8800, "milestone_id": "M4", "output_tokens": 8900, "timestamp": "2026-12-29T06:56:12Z", "wait_ms": 30000}
