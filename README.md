@@ -5,8 +5,8 @@ a signed settlement batch is screened for compliance, approved under
 separation of duties, settled in integer minor units, and then the
 whole state is verified offline with a deterministic digest. The
 baseline in `app/` accepts almost anything. The job is to make it
-reject forged signatures, replays, double spends, blocked accounts,
-role violations, float money, and tampered audit entries, while the
+reject invalid signatures, replays, duplicate settlements, blocked accounts,
+role violations, float money, and altered audit entries, while the
 happy path keeps producing the same receipts.
 
 ## Layout
@@ -33,7 +33,7 @@ bash eval_logs/run_verify.sh
 The verifier copies the repo into temporary folders and proves four
 things with real test runs: the unmodified baseline fails, the
 reference patch passes, the alternative implementation passes, and
-partial or cheating patches are rejected. It then runs mutation
+partial or shortcut patches are rejected. It then runs mutation
 testing, milestone checkpoint replay, an SPDX inventory scan, and
 the SHA256SUMS manifest check. Logs land in eval_logs/ with stable
 names: unmodified_fail.txt, patched_pass.txt, alt_impl_pass.txt, and

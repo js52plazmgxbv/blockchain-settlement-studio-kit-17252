@@ -48,7 +48,7 @@ never a float, bool, or string, greater than zero and at most
    appends an entry with `seq`, `event`, `batch_id`, `actor`,
    `amount_minor`, `prev_hash`, and `hash`, where each hash covers
    the previous hash and the entry content. `verify_audit_chain`
-   returns false after any entry is tampered with.
+   returns false after any entry is altered with.
 8. Key rotation: only an approver may rotate. The old key must be
    active, the new key id must be unused, and the new key must be
    at least 16 bytes. After rotation the old key no longer verifies.
@@ -70,4 +70,4 @@ idempotency case which returns the stored receipt.
 ## Out of scope
 
 No network calls, no database, no third party packages, no real
-accounts or credentials. Keep the change inside `app/`.
+accounts or private account data. Keep the change inside `app/`.

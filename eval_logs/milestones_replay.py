@@ -103,10 +103,10 @@ def main():
          "evidence": "reference patch passes %d tests" % total},
         {"id": "M3", "passed": bool(checkpoints.get("M3") and alt_ok and negative_rejected == negative_total and negative_total >= 3),
          "evidence": "alternative passes, %d of %d negative controls rejected" % (negative_rejected, negative_total)},
-        {"id": "M4", "passed": bool(checkpoints.get("M4") and mutation.get("kill_rate_percent", 0) >= 85
+        {"id": "M4", "passed": bool(checkpoints.get("M4") and mutation.get("detection_rate_percent", 0) >= 85
                                     and spdx.get("copyleft_dependencies") == 0 and manifest_present),
-         "evidence": "mutation kill rate %s percent, copyleft %s, manifest present %s" % (
-             mutation.get("kill_rate_percent"), spdx.get("copyleft_dependencies"),
+         "evidence": "mutation detection rate %s percent, copyleft %s, manifest present %s" % (
+             mutation.get("detection_rate_percent"), spdx.get("copyleft_dependencies"),
              str(manifest_present).lower())},
     ]
     passed = sum(1 for item in milestones if item["passed"])

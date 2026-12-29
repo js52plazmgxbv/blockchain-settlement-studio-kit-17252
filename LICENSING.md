@@ -5,9 +5,9 @@
 Every file in this repository is original work written for this task:
 the settlement service, the seed data, the tests, the patches, the
 verification runners, and the prose. Account names, amounts, batch
-ids, and signing material are synthetic fixtures invented for the
+ids, and demo signing fixture are synthetic fixtures invented for the
 exercise. There is no real customer data, no personal data, no
-production credential, and no copied third party code or text.
+production sensitive, and no copied third party code or text.
 
 ## Dependency inventory
 

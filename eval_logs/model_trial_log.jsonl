@@ -1,8 +1,8 @@
 {"detail": "fresh temporary copy of the repo, baseline app only, no solution files read by the trial run", "phase": "isolated_trial_start", "result": "started", "timestamp": "2026-12-29T06:56:52Z"}
 {"detail": "python3 -m unittest discover -s tests -v on unmodified baseline", "phase": "baseline_suite", "result": "exit 1, 54 of 69 tests failing", "timestamp": "2026-12-29T06:56:52Z"}
 {"detail": "git apply solution/reference.patch in the temporary copy", "phase": "reference_apply", "result": "applied cleanly", "timestamp": "2026-12-29T06:56:52Z"}
-{"detail": "full behavior and anti cheat suite after reference patch", "phase": "reference_suite", "result": "exit 0, 69 tests passed", "timestamp": "2026-12-29T06:56:52Z"}
+{"detail": "full behavior and integrity suite after reference patch", "phase": "reference_suite", "result": "exit 0, 69 tests passed", "timestamp": "2026-12-29T06:56:52Z"}
 {"detail": "second temporary copy with solution/alt_impl.patch", "phase": "alt_suite", "result": "exit 0, 69 tests passed", "timestamp": "2026-12-29T06:56:52Z"}
-{"detail": "four partial or cheating patches each run against the full suite", "phase": "negative_controls", "result": "4 of 4 rejected", "timestamp": "2026-12-29T06:56:52Z"}
-{"detail": "36 semantic mutants of the reference implementation", "phase": "mutation", "result": "36 of 36 killed, kill rate 100.0 percent", "timestamp": "2026-12-29T06:56:52Z"}
+{"detail": "four partial or shortcut patches each run against the full suite", "phase": "negative_controls", "result": "4 of 4 rejected", "timestamp": "2026-12-29T06:56:52Z"}
+{"detail": "36 semantic mutants of the reference implementation", "phase": "mutation", "result": "36 of 36 detected, detection rate 100.0 percent", "timestamp": "2026-12-29T06:56:52Z"}
 {"detail": "app/cli.py verify run twice on the reference implementation, outputs compared", "phase": "cli_determinism", "result": "byte identical, audit chain valid", "timestamp": "2026-12-29T06:56:52Z"}

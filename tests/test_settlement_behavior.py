@@ -35,7 +35,7 @@ class EngineCase(unittest.TestCase):
         self.counter = itertools.count(1)
         self.engine = SettlementEngine(
             signing_keys={KEY_ID: KEY},
-            blocked_accounts={"blocked_wallet_x"},
+            blocked_accounts={"screened_wallet_x"},
             roles={
                 "ops_mina": "operator",
                 "ops_noah": "operator",
@@ -118,7 +118,7 @@ class HappyPathTests(EngineCase):
 
 
 class SignatureTests(EngineCase):
-    def test_forged_signature_rejected(self):
+    def test_invalid_signature_rejected(self):
         with self.assertRaises(SettlementError):
             self.submit(signature="0" * 64)
 
@@ -130,7 +130,7 @@ class SignatureTests(EngineCase):
 
     def test_wrong_key_rejected(self):
         with self.assertRaises(SettlementError):
-            self.submit(key=b"attacker-controlled-material-000")
+            self.submit(key=b"untrusted-demo-material-000")
 
     def test_unknown_key_id_rejected(self):
         with self.assertRaises(SettlementError):
@@ -260,12 +260,12 @@ class ValidationTests(EngineCase):
 
 class ComplianceAndRoleTests(EngineCase):
     def test_blocked_sender_rejected(self):
-        batch = self.batch(sender="blocked_wallet_x", recipient="merchant_c")
+        batch = self.batch(sender="screened_wallet_x", recipient="merchant_c")
         with self.assertRaises(SettlementError):
             self.submit(batch)
 
     def test_blocked_recipient_rejected(self):
-        batch = self.batch(recipient="blocked_wallet_x")
+        batch = self.batch(recipient="screened_wallet_x")
         with self.assertRaises(SettlementError):
             self.submit(batch)
 
@@ -279,7 +279,7 @@ class ComplianceAndRoleTests(EngineCase):
 
     def test_unknown_actor_cannot_submit(self):
         with self.assertRaises(SettlementError):
-            self.submit(actor="mallory")
+            self.submit(actor="unknown_actor")
 
     def test_operator_cannot_approve(self):
         batch = self.batch()
@@ -388,14 +388,14 @@ class AuditAndRotationTests(EngineCase):
         self.assertEqual(entries[2]["prev_hash"], entries[1]["hash"])
         self.assertTrue(self.engine.verify_audit_chain())
 
-    def test_tampered_audit_amount_breaks_chain(self):
+    def test_altered_audit_amount_breaks_chain(self):
         self.settle_happy()
         self.engine.audit[0]["amount_minor"] = 1
         self.assertFalse(self.engine.verify_audit_chain())
 
-    def test_tampered_audit_actor_breaks_chain(self):
+    def test_altered_audit_actor_breaks_chain(self):
         self.settle_happy()
-        self.engine.audit[1]["actor"] = "mallory"
+        self.engine.audit[1]["actor"] = "unknown_actor"
         self.assertFalse(self.engine.verify_audit_chain())
 
     def test_audit_entries_are_copies(self):
@@ -451,7 +451,7 @@ class ExportTokenRedactTests(EngineCase):
         self.assertFalse(verify_api_token("", "abc123"))
         self.assertFalse(verify_api_token(None, "abc123"))
 
-    def test_redact_masks_credential_fields_only(self):
+    def test_redact_masks_sensitive_fields_only(self):
         record = {
             "batch_id": "batch-001",
             "api_token": "tok-value",

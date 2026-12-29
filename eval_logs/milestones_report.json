@@ -24,7 +24,7 @@
       "passed": true
     },
     {
-      "evidence": "mutation kill rate 100.0 percent, copyleft 0, manifest present true",
+      "evidence": "mutation detection rate 100.0 percent, copyleft 0, manifest present true",
       "id": "M4",
       "passed": true
     }

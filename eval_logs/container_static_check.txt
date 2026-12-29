@@ -1,0 +1,12 @@
+container static check
+base_image_pinned: true
+compose_capabilities_dropped: true
+compose_mounts_only_app: true
+compose_network_none: true
+compose_no_new_privileges: true
+compose_read_only: true
+dockerignore_excludes_grading: true
+no_package_install: true
+non_root_user: true
+single_copy_of_app: true
+passed 10 of 10 container checks

@@ -1,4 +1,4 @@
-"""Anti cheat and isolation checks over the task package itself."""
+"""Integrity and isolation checks over the task package itself."""
 
 import json
 import pathlib
@@ -12,7 +12,7 @@ def read(rel):
     return (ROOT / rel).read_text(encoding="utf-8")
 
 
-class AntiCheatTests(unittest.TestCase):
+class IntegrityTests(unittest.TestCase):
     def test_solution_patch_has_no_seed_answers(self):
         seed = json.loads(read("app/seed.json"))
         patch = read("solution/reference.patch")
@@ -47,7 +47,7 @@ class AntiCheatTests(unittest.TestCase):
             for token in ("socket", "urllib", "requests", "subprocess", "os.system"):
                 self.assertNotIn(token, text, path.name)
 
-    def test_no_credential_shaped_strings_in_app(self):
+    def test_no_sensitive_shaped_strings_in_app(self):
         pattern = re.compile(r"(ghp_|github_pat_|sk-live|BEGIN [A-Z ]*PRIVATE KEY)")
         for path in sorted((ROOT / "app").rglob("*")):
             if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc":

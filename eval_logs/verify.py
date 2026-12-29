@@ -122,6 +122,8 @@ def main():
     (LOGS / "negative_suite.txt").write_text(
         "\n".join(negative_lines) + "\n", encoding="utf-8")
 
+    container_code, container_out = run_step("container_static_check.py")
+    print(container_out.strip())
     spdx_code, spdx_out = run_step("spdx_scan.py")
     print(spdx_out.strip())
     mutation_code, mutation_out = run_step("mutation_runner.py")
@@ -131,6 +133,7 @@ def main():
 
     mutation = json.loads((LOGS / "mutation_report.json").read_text(encoding="utf-8"))
     spdx = json.loads((LOGS / "spdx_scan.json").read_text(encoding="utf-8"))
+    container = json.loads((LOGS / "container_static_check.json").read_text(encoding="utf-8"))
     milestones = json.loads((LOGS / "milestones_report.json").read_text(encoding="utf-8"))
 
     manifest = ROOT / "SHA256SUMS"
@@ -150,9 +153,10 @@ def main():
         "reference_passes": ref["applied"] and ref["exit_code"] == 0,
         "alt_passes": alt["applied"] and alt["exit_code"] == 0,
         "negative_controls_rejected": rejected == len(patches) and len(patches) >= 3,
-        "mutation_threshold": mutation_code == 0 and mutation["kill_rate_percent"] >= 85,
+        "mutation_threshold": mutation_code == 0 and mutation["detection_rate_percent"] >= 85,
         "milestones_replay": milestone_code == 0 and milestones["all_passed"],
         "spdx_clean": spdx_code == 0 and spdx["copyleft_dependencies"] == 0,
+        "container_static": container_code == 0 and container["all_passed"],
         "sha256_manifest": sha_ok,
     }
     summary = {
@@ -162,12 +166,14 @@ def main():
         "alt_exit_code": alt["exit_code"],
         "negative_rejected": rejected,
         "negative_total": len(patches),
-        "mutants_killed": mutation["killed"],
+        "mutants_detected": mutation["detected"],
         "mutants_total": mutation["total"],
-        "mutation_kill_rate_percent": mutation["kill_rate_percent"],
+        "mutation_detection_rate_percent": mutation["detection_rate_percent"],
         "milestones_passed": milestones["passed"],
         "milestones_total": milestones["total"],
         "copyleft_dependencies": spdx["copyleft_dependencies"],
+        "container_checks_passed": container["passed"],
+        "container_checks_total": container["total"],
         "sha256_entries": sha_entries,
         "checks": checks,
         "all_ok": all(checks.values()),

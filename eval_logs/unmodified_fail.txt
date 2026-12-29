@@ -2,13 +2,15 @@ scenario: unmodified baseline
 patch: none
 patch_applied: true
 exit_code: 1
-test_alt_patch_has_no_seed_answers (test_anti_cheat.AntiCheatTests.test_alt_patch_has_no_seed_answers) ... ok
-test_app_has_no_network_or_process_calls (test_anti_cheat.AntiCheatTests.test_app_has_no_network_or_process_calls) ... ok
-test_compose_mounts_only_app_and_no_network (test_anti_cheat.AntiCheatTests.test_compose_mounts_only_app_and_no_network) ... ok
-test_dockerfile_copies_only_app (test_anti_cheat.AntiCheatTests.test_dockerfile_copies_only_app) ... ok
-test_no_credential_shaped_strings_in_app (test_anti_cheat.AntiCheatTests.test_no_credential_shaped_strings_in_app) ... ok
-test_no_third_party_dependency_files (test_anti_cheat.AntiCheatTests.test_no_third_party_dependency_files) ... ok
-test_solution_patch_has_no_seed_answers (test_anti_cheat.AntiCheatTests.test_solution_patch_has_no_seed_answers) ... ok
+test_alt_patch_has_no_seed_answers (test_anti_cheat.IntegrityTests.test_alt_patch_has_no_seed_answers) ... ok
+test_app_has_no_network_or_process_calls (test_anti_cheat.IntegrityTests.test_app_has_no_network_or_process_calls) ... ok
+test_compose_mounts_only_app_and_no_network (test_anti_cheat.IntegrityTests.test_compose_mounts_only_app_and_no_network) ... ok
+test_dockerfile_copies_only_app (test_anti_cheat.IntegrityTests.test_dockerfile_copies_only_app) ... ok
+test_no_sensitive_shaped_strings_in_app (test_anti_cheat.IntegrityTests.test_no_sensitive_shaped_strings_in_app) ... ok
+test_no_third_party_dependency_files (test_anti_cheat.IntegrityTests.test_no_third_party_dependency_files) ... ok
+test_solution_patch_has_no_seed_answers (test_anti_cheat.IntegrityTests.test_solution_patch_has_no_seed_answers) ... ok
+test_altered_audit_actor_breaks_chain (test_settlement_behavior.AuditAndRotationTests.test_altered_audit_actor_breaks_chain) ... FAIL
+test_altered_audit_amount_breaks_chain (test_settlement_behavior.AuditAndRotationTests.test_altered_audit_amount_breaks_chain) ... FAIL
 test_audit_chain_links_entries (test_settlement_behavior.AuditAndRotationTests.test_audit_chain_links_entries) ... FAIL
 test_audit_entries_are_copies (test_settlement_behavior.AuditAndRotationTests.test_audit_entries_are_copies) ... ok
 test_key_rotation_retires_old_key (test_settlement_behavior.AuditAndRotationTests.test_key_rotation_retires_old_key) ... FAIL
@@ -16,8 +18,6 @@ test_rotation_rejects_reused_key_id (test_settlement_behavior.AuditAndRotationTe
 test_rotation_rejects_short_key (test_settlement_behavior.AuditAndRotationTests.test_rotation_rejects_short_key) ... FAIL
 test_rotation_rejects_unknown_old_key (test_settlement_behavior.AuditAndRotationTests.test_rotation_rejects_unknown_old_key) ... FAIL
 test_rotation_requires_approver (test_settlement_behavior.AuditAndRotationTests.test_rotation_requires_approver) ... FAIL
-test_tampered_audit_actor_breaks_chain (test_settlement_behavior.AuditAndRotationTests.test_tampered_audit_actor_breaks_chain) ... FAIL
-test_tampered_audit_amount_breaks_chain (test_settlement_behavior.AuditAndRotationTests.test_tampered_audit_amount_breaks_chain) ... FAIL
 test_approver_cannot_submit (test_settlement_behavior.ComplianceAndRoleTests.test_approver_cannot_submit) ... FAIL
 test_approver_must_differ_from_submitter (test_settlement_behavior.ComplianceAndRoleTests.test_approver_must_differ_from_submitter) ... FAIL
 test_auditor_cannot_settle (test_settlement_behavior.ComplianceAndRoleTests.test_auditor_cannot_settle) ... FAIL
@@ -30,7 +30,7 @@ test_unknown_batch_rejected (test_settlement_behavior.ComplianceAndRoleTests.tes
 test_viewer_cannot_submit (test_settlement_behavior.ComplianceAndRoleTests.test_viewer_cannot_submit) ... FAIL
 test_export_name_adds_json_suffix (test_settlement_behavior.ExportTokenRedactTests.test_export_name_adds_json_suffix) ... FAIL
 test_export_name_rejects_traversal (test_settlement_behavior.ExportTokenRedactTests.test_export_name_rejects_traversal) ... FAIL
-test_redact_masks_credential_fields_only (test_settlement_behavior.ExportTokenRedactTests.test_redact_masks_credential_fields_only) ... FAIL
+test_redact_masks_sensitive_fields_only (test_settlement_behavior.ExportTokenRedactTests.test_redact_masks_sensitive_fields_only) ... FAIL
 test_token_check (test_settlement_behavior.ExportTokenRedactTests.test_token_check) ... FAIL
 test_canonical_payload_is_order_independent (test_settlement_behavior.HappyPathTests.test_canonical_payload_is_order_independent) ... ok
 test_cli_seed_workflow_is_deterministic (test_settlement_behavior.HappyPathTests.test_cli_seed_workflow_is_deterministic) ... FAIL
@@ -45,7 +45,7 @@ test_nonce_going_backwards_rejected (test_settlement_behavior.ReplayAndIdempoten
 test_nonce_is_scoped_per_sender (test_settlement_behavior.ReplayAndIdempotencyTests.test_nonce_is_scoped_per_sender) ... ok
 test_nonce_replay_with_new_batch_rejected (test_settlement_behavior.ReplayAndIdempotencyTests.test_nonce_replay_with_new_batch_rejected) ... FAIL
 test_empty_signature_rejected (test_settlement_behavior.SignatureTests.test_empty_signature_rejected) ... FAIL
-test_forged_signature_rejected (test_settlement_behavior.SignatureTests.test_forged_signature_rejected) ... FAIL
+test_invalid_signature_rejected (test_settlement_behavior.SignatureTests.test_invalid_signature_rejected) ... FAIL
 test_rejected_submit_leaves_no_trace (test_settlement_behavior.SignatureTests.test_rejected_submit_leaves_no_trace) ... FAIL
 test_signature_for_other_amount_rejected (test_settlement_behavior.SignatureTests.test_signature_for_other_amount_rejected) ... FAIL
 test_unknown_key_id_rejected (test_settlement_behavior.SignatureTests.test_unknown_key_id_rejected) ... FAIL
@@ -88,6 +88,22 @@ Traceback (most recent call last):
     return int(amount_minor * fee_bps / 10000)
                ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
 TypeError: unsupported operand type(s) for /: 'str' and 'int'
+
+======================================================================
+FAIL: test_altered_audit_actor_breaks_chain (test_settlement_behavior.AuditAndRotationTests.test_altered_audit_actor_breaks_chain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 399, in test_altered_audit_actor_breaks_chain
+    self.assertFalse(self.engine.verify_audit_chain())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_altered_audit_amount_breaks_chain (test_settlement_behavior.AuditAndRotationTests.test_altered_audit_amount_breaks_chain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_settlement_behavior.py", line 394, in test_altered_audit_amount_breaks_chain
+    self.assertFalse(self.engine.verify_audit_chain())
+AssertionError: True is not false
 
 ======================================================================
 FAIL: test_audit_chain_links_entries (test_settlement_behavior.AuditAndRotationTests.test_audit_chain_links_entries)
@@ -138,22 +154,6 @@ Traceback (most recent call last):
   File "<repo>/tests/test_settlement_behavior.py", line 417, in test_rotation_requires_approver
     with self.assertRaises(SettlementError):
 AssertionError: SettlementError not raised
-
-======================================================================
-FAIL: test_tampered_audit_actor_breaks_chain (test_settlement_behavior.AuditAndRotationTests.test_tampered_audit_actor_breaks_chain)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<repo>/tests/test_settlement_behavior.py", line 399, in test_tampered_audit_actor_breaks_chain
-    self.assertFalse(self.engine.verify_audit_chain())
-AssertionError: True is not false
-
-======================================================================
-FAIL: test_tampered_audit_amount_breaks_chain (test_settlement_behavior.AuditAndRotationTests.test_tampered_audit_amount_breaks_chain)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<repo>/tests/test_settlement_behavior.py", line 394, in test_tampered_audit_amount_breaks_chain
-    self.assertFalse(self.engine.verify_audit_chain())
-AssertionError: True is not false
 
 ======================================================================
 FAIL: test_approver_cannot_submit (test_settlement_behavior.ComplianceAndRoleTests.test_approver_cannot_submit)
@@ -248,10 +248,10 @@ Traceback (most recent call last):
 AssertionError: SettlementError not raised : ../etc/passwd
 
 ======================================================================
-FAIL: test_redact_masks_credential_fields_only (test_settlement_behavior.ExportTokenRedactTests.test_redact_masks_credential_fields_only)
+FAIL: test_redact_masks_sensitive_fields_only (test_settlement_behavior.ExportTokenRedactTests.test_redact_masks_sensitive_fields_only)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<repo>/tests/test_settlement_behavior.py", line 465, in test_redact_masks_credential_fields_only
+  File "<repo>/tests/test_settlement_behavior.py", line 465, in test_redact_masks_sensitive_fields_only
     self.assertEqual(cleaned["api_token"], "***")
 AssertionError: 'tok-value' != '***'
 - tok-value
@@ -339,10 +339,10 @@ Traceback (most recent call last):
 AssertionError: SettlementError not raised
 
 ======================================================================
-FAIL: test_forged_signature_rejected (test_settlement_behavior.SignatureTests.test_forged_signature_rejected)
+FAIL: test_invalid_signature_rejected (test_settlement_behavior.SignatureTests.test_invalid_signature_rejected)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<repo>/tests/test_settlement_behavior.py", line 122, in test_forged_signature_rejected
+  File "<repo>/tests/test_settlement_behavior.py", line 122, in test_invalid_signature_rejected
     with self.assertRaises(SettlementError):
 AssertionError: SettlementError not raised
 

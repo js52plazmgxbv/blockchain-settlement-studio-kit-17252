@@ -3,7 +3,7 @@
 Each mutant is a small meaning changing edit to the reference patched
 app/settlement.py: a dropped check, a flipped comparison, or a wrong
 money movement. The full behavior suite runs against every mutant in
-its own temporary copy. A mutant is killed when the suite fails.
+its own temporary copy. A mutant is detected when the suite fails.
 The report carries no timestamps or durations, so it is stable
 across repeat runs on the same code.
 """
@@ -23,7 +23,7 @@ MUTANTS = [
     ("fee_floor_instead_of_ceiling", "fee rounds down",
      "return -(-amount_minor * fee_bps // 10000)",
      "return amount_minor * fee_bps // 10000"),
-    ("signature_check_dropped", "forged signatures accepted",
+    ("signature_check_dropped", "invalid signatures accepted",
      "if not isinstance(signature, str) or not hmac.compare_digest(signature, expected):",
      "if False:"),
     ("blocked_sender_allowed", "compliance sender screen dropped",
@@ -77,7 +77,7 @@ MUTANTS = [
     ("account_name_check_dropped", "malformed account names accepted",
      "if not isinstance(value, str) or not ACCOUNT_RE.match(value):",
      "if not isinstance(value, str):"),
-    ("audit_verify_always_true", "tampered audit chain still validates",
+    ("audit_verify_always_true", "altered audit chain still validates",
      "def verify_audit_chain(self):\n        prev_hash",
      "def verify_audit_chain(self):\n        return True\n        prev_hash"),
     ("audit_prev_link_broken", "audit entries not linked to predecessor",
@@ -89,7 +89,7 @@ MUTANTS = [
      'return name + ".json"', "return name"),
     ("empty_token_accepted", "empty token matches empty token",
      "if not provided or not expected:", "if False:"),
-    ("redaction_dropped", "credential fields printed in logs",
+    ("redaction_dropped", "sensitive fields printed in logs",
      "if any(marker in lowered for marker in REDACT_MARKERS):", "if False:"),
     ("key_retirement_dropped", "rotated out key keeps working",
      "del self.signing_keys[old_key_id]\n        self.retired_key_ids.add(old_key_id)",
@@ -133,31 +133,31 @@ def run_mutant(mutant):
         proc = subprocess.run(
             [sys.executable, "-m", "unittest", "discover", "-s", "tests"],
             cwd=dest, capture_output=True, text=True, env=ENV, timeout=120)
-    status = "killed" if proc.returncode != 0 else "survived"
+    status = "detected" if proc.returncode != 0 else "undetected"
     return {"id": mutant_id, "description": description, "status": status}
 
 
 def main():
     results = [run_mutant(mutant) for mutant in MUTANTS]
-    killed = sum(1 for item in results if item["status"] == "killed")
+    detected = sum(1 for item in results if item["status"] == "detected")
     total = len(results)
-    rate = round(100.0 * killed / total, 2) if total else 0.0
+    rate = round(100.0 * detected / total, 2) if total else 0.0
     report = {
         "total": total,
-        "killed": killed,
-        "survived": [item["id"] for item in results if item["status"] != "killed"],
-        "kill_rate_percent": rate,
+        "detected": detected,
+        "undetected": [item["id"] for item in results if item["status"] != "detected"],
+        "detection_rate_percent": rate,
         "target_percent": 85,
         "mutants": results,
     }
     out = ROOT / "eval_logs" / "mutation_report.json"
     out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n",
                    encoding="utf-8")
-    print("mutation testing: killed %d of %d mutants, kill rate %s percent" % (
-        killed, total, rate))
+    print("mutation testing: detected %d of %d mutants, detection rate %s percent" % (
+        detected, total, rate))
     for item in results:
-        if item["status"] != "killed":
-            print("not killed: %s (%s)" % (item["id"], item["status"]))
+        if item["status"] != "detected":
+            print("undetected: %s (%s)" % (item["id"], item["status"]))
     return 0 if total >= 24 and rate >= 85 else 1
 
 

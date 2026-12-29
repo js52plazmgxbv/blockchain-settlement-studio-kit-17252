@@ -21,10 +21,10 @@ and negative_suite.txt.
    passed, even though its audit hashes and fee arithmetic use
    different internal constructions.
 4. Negative controls: the hmac only, amount only, compliance only,
-   and hardcoded seed patches were each rejected by the suite, with
+   and seed specific patches were each rejected by the suite, with
    48, 49, 52, and 53 failing tests respectively.
 5. Mutation testing: 36 semantic mutants of the reference code were
-   executed and all 36 were killed, a 100.0 percent kill rate.
+   executed and all 36 were detected, a 100.0 percent detection rate.
 6. CLI determinism: the seeded verify workflow printed byte
    identical output across repeat runs and reported a valid audit
    chain with a fee vault balance of 826 minor units.

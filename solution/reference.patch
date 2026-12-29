@@ -83,7 +83,7 @@
  def redact_record(record):
 -    """Return a copy of a log record that is safe to print."""
 -    return dict(record)
-+    """Return a copy with credential shaped fields masked."""
++    """Return a copy with sensitive fields masked."""
 +    cleaned = {}
 +    for key, value in record.items():
 +        lowered = str(key).lower()

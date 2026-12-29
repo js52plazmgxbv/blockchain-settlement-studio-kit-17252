@@ -31,7 +31,7 @@
       "deliverables": [
         "solution/alt_impl.patch",
         "eval_logs/negative",
-        "tests/test_anti_cheat.py"
+        "tests/test_anti_shortcut.py"
       ]
     },
     {

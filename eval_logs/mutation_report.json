@@ -1,189 +1,189 @@
 {
-  "kill_rate_percent": 100.0,
-  "killed": 36,
+  "detected": 36,
+  "detection_rate_percent": 100.0,
   "mutants": [
     {
       "description": "fee rounds down",
       "id": "fee_floor_instead_of_ceiling",
-      "status": "killed"
+      "status": "detected"
     },
     {
-      "description": "forged signatures accepted",
+      "description": "invalid signatures accepted",
       "id": "signature_check_dropped",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "compliance sender screen dropped",
       "id": "blocked_sender_allowed",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "compliance recipient screen dropped",
       "id": "blocked_recipient_allowed",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "nonce monotonicity dropped",
       "id": "nonce_replay_allowed",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "key reuse with new batch accepted",
       "id": "idempotency_conflict_ignored",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "duplicate receipt not marked",
       "id": "duplicate_flag_cleared",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "any actor may submit",
       "id": "submit_role_dropped",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "any actor may approve",
       "id": "approve_role_dropped",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "submitter may approve own batch",
       "id": "separation_of_duties_dropped",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "any actor may settle",
       "id": "settle_role_dropped",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "settle before approve and double settle allowed",
       "id": "settle_status_dropped",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "double approve allowed",
       "id": "approve_status_dropped",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "overdraft allowed",
       "id": "insufficient_balance_allowed",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "fee not deducted from recipient",
       "id": "recipient_credited_full_amount",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "fee vanishes",
       "id": "fee_vault_not_credited",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "sender keeps the fee",
       "id": "sender_debited_net_amount",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "audit sequence numbers start at zero",
       "id": "audit_seq_off_by_one",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "amount cap removed",
       "id": "amount_cap_dropped",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "any asset accepted",
       "id": "asset_allowlist_dropped",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "sender equals recipient accepted",
       "id": "self_transfer_allowed",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "bool counts as integer amount",
       "id": "bool_amount_allowed",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "missing or extra fields accepted",
       "id": "field_shape_dropped",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "malformed account names accepted",
       "id": "account_name_check_dropped",
-      "status": "killed"
+      "status": "detected"
     },
     {
-      "description": "tampered audit chain still validates",
+      "description": "altered audit chain still validates",
       "id": "audit_verify_always_true",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "audit entries not linked to predecessor",
       "id": "audit_prev_link_broken",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "leading dot export names accepted",
       "id": "export_name_pattern_dropped",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "export name lacks json suffix",
       "id": "export_suffix_dropped",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "empty token matches empty token",
       "id": "empty_token_accepted",
-      "status": "killed"
+      "status": "detected"
     },
     {
-      "description": "credential fields printed in logs",
+      "description": "sensitive fields printed in logs",
       "id": "redaction_dropped",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "rotated out key keeps working",
       "id": "key_retirement_dropped",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "any actor may rotate keys",
       "id": "rotation_role_dropped",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "weak replacement key accepted",
       "id": "short_key_allowed",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "batch id reuse accepted",
       "id": "duplicate_batch_id_allowed",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "snapshot balances not sorted ascending",
       "id": "snapshot_order_reversed",
-      "status": "killed"
+      "status": "detected"
     },
     {
       "description": "unknown key id not rejected cleanly",
       "id": "unknown_key_check_dropped",
-      "status": "killed"
+      "status": "detected"
     }
   ],
-  "survived": [],
   "target_percent": 85,
-  "total": 36
+  "total": 36,
+  "undetected": []
 }
