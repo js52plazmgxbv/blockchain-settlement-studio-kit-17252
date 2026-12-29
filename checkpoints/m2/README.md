@@ -4,7 +4,7 @@ Reference patch adds signature, replay, idempotency, compliance, role, money, au
 
 Exit criteria:
 
-- reference patch applies with git apply
+- reference patch applies with the pure Python diff applier
 - behavior suite passes
 - solve script is idempotent
 

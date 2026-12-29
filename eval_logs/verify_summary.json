@@ -24,6 +24,6 @@
   "negative_total": 4,
   "nop_failing": 54,
   "reference_exit_code": 0,
-  "sha256_entries": 52,
+  "sha256_entries": 53,
   "tests_total": 69
 }

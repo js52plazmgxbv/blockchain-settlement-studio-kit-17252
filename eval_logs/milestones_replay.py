@@ -19,6 +19,8 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ENV = dict(os.environ, PYTHONHASHSEED="0", PYTHONDONTWRITEBYTECODE="1")
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from apply_patch import PatchError, apply_unified_diff
 
 
 def acyclic(nodes, edges):
@@ -48,10 +50,9 @@ def suite_result(patch_rel):
             ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"),
         )
         if patch_rel:
-            applied = subprocess.run(
-                ["git", "apply", patch_rel], cwd=dest,
-                capture_output=True, text=True, timeout=60)
-            if applied.returncode != 0:
+            try:
+                apply_unified_diff(dest, patch_rel)
+            except (PatchError, OSError):
                 return False, 0, 0
         proc = subprocess.run(
             [sys.executable, "-m", "unittest", "discover", "-s", "tests"],
@@ -71,7 +72,7 @@ def main():
     graph_ok = acyclic(nodes, dag["edges"])
     checkpoints = {}
     for node in dag["nodes"]:
-        folder = ROOT / node["checkpoint"]
+        folder = ROOT / node.get("checkpoint_dir", node["checkpoint"])
         state_path = folder / "state.json"
         readme_path = folder / "README.md"
         ok = state_path.is_file() and readme_path.is_file()

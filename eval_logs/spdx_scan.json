@@ -17,6 +17,7 @@
   ],
   "package_install_steps": [],
   "python_imports": [
+    "apply_patch",
     "ast",
     "cli",
     "hashlib",

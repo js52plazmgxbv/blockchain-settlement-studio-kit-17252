@@ -18,6 +18,8 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ENV = dict(os.environ, PYTHONHASHSEED="0", PYTHONDONTWRITEBYTECODE="1")
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from apply_patch import PatchError, apply_unified_diff
 
 MUTANTS = [
     ("fee_floor_instead_of_ceiling", "fee rounds down",
@@ -118,10 +120,9 @@ def run_mutant(mutant):
             ROOT, dest,
             ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"),
         )
-        applied = subprocess.run(
-            ["git", "apply", "solution/reference.patch"], cwd=dest,
-            capture_output=True, text=True, timeout=60)
-        if applied.returncode != 0:
+        try:
+            apply_unified_diff(dest, "solution/reference.patch")
+        except (PatchError, OSError):
             return {"id": mutant_id, "description": description,
                     "status": "patch_failed"}
         target = dest / "app" / "settlement.py"

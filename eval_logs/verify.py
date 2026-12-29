@@ -8,6 +8,7 @@ Logged output is normalized (temporary paths and test durations are
 stripped) so repeat runs produce byte identical logs.
 """
 
+import hashlib
 import json
 import os
 import pathlib
@@ -20,6 +21,8 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LOGS = ROOT / "eval_logs"
 ENV = dict(os.environ, PYTHONHASHSEED="0", PYTHONDONTWRITEBYTECODE="1")
+sys.path.insert(0, str(LOGS))
+from apply_patch import PatchError, apply_unified_diff
 
 
 def copy_repo(dest):
@@ -57,12 +60,10 @@ def run_suite(dest, verbose=True):
 
 
 def apply_patch(dest, rel):
-    proc = subprocess.run(["git", "apply", rel], cwd=dest,
-                          capture_output=True, text=True, timeout=60)
-    if proc.returncode != 0:
-        proc = subprocess.run(["patch", "-p1", "-i", rel], cwd=dest,
-                              capture_output=True, text=True, timeout=60)
-    return proc.returncode == 0
+    try:
+        return apply_unified_diff(dest, rel)
+    except (PatchError, OSError):
+        return False
 
 
 def scenario(label, patch_rel):
@@ -140,13 +141,18 @@ def main():
     sha_entries = 0
     sha_ok = False
     if manifest.is_file():
-        sha_entries = len([ln for ln in manifest.read_text(encoding="utf-8").splitlines() if ln.strip()])
-        proc = subprocess.run(["sha256sum", "-c", "SHA256SUMS"], cwd=ROOT,
-                              capture_output=True, text=True, timeout=120)
-        sha_ok = proc.returncode == 0
-        print("sha256sum check: %d entries, ok=%s" % (sha_entries, str(sha_ok).lower()))
+        entries = [ln.split(None, 1) for ln in
+                   manifest.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        sha_entries = len(entries)
+        sha_ok = sha_entries > 0 and all(
+            len(parts) == 2
+            and (ROOT / parts[1].strip().lstrip("*")).is_file()
+            and hashlib.sha256(
+                (ROOT / parts[1].strip().lstrip("*")).read_bytes()).hexdigest() == parts[0]
+            for parts in entries)
+        print("sha256 manifest check: %d entries, ok=%s" % (sha_entries, str(sha_ok).lower()))
     else:
-        print("sha256sum check: SHA256SUMS missing")
+        print("sha256 manifest check: SHA256SUMS missing")
 
     checks = {
         "nop_fails": nop["exit_code"] != 0 and nop["failures"] > 0,

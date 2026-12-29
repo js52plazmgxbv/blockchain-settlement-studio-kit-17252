@@ -5,7 +5,7 @@
   "exit_criteria": [
     "mutation detection rate at least 85 percent",
     "zero copyleft dependencies",
-    "sha256sum check passes"
+    "sha256 manifest check passes"
   ],
   "status": "complete"
 }

@@ -12,7 +12,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 STDLIB = set(sys.stdlib_module_names)
-LOCAL = {"settlement", "cli"}
+LOCAL = {"settlement", "cli", "apply_patch"}
 
 
 def collect_imports():

@@ -3,7 +3,7 @@
   "title": "Reference hardening",
   "summary": "Reference patch adds signature, replay, idempotency, compliance, role, money, audit, rotation, export, token, and redaction checks. Behavior suite passes in a clean temporary copy.",
   "exit_criteria": [
-    "reference patch applies with git apply",
+    "reference patch applies with the pure Python diff applier",
     "behavior suite passes",
     "solve script is idempotent"
   ],

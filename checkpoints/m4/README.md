@@ -6,6 +6,6 @@ Exit criteria:
 
 - mutation detection rate at least 85 percent
 - zero copyleft dependencies
-- sha256sum check passes
+- sha256 manifest check passes
 
 Replay with `python3 eval_logs/milestones_replay.py` from the repo root.
