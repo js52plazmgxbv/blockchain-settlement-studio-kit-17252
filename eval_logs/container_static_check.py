@@ -10,9 +10,14 @@ build context. Output is deterministic.
 """
 
 import json
+import os
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+# Runtime reports go to the caller provided output directory (a
+# temporary folder during normal verification); committed logs under
+# eval_logs/ are only refreshed with verify.py --update-logs.
+OUT = pathlib.Path(os.environ.get("EVAL_LOGS_OUT_DIR") or ROOT / "eval_logs")
 
 
 def main():
@@ -41,13 +46,14 @@ def main():
         "total": len(checks),
         "all_passed": all(checks.values()),
     }
-    (ROOT / "eval_logs" / "container_static_check.json").write_text(
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "container_static_check.json").write_text(
         json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     lines = ["container static check"]
     for name in sorted(checks):
         lines.append("%s: %s" % (name, str(checks[name]).lower()))
     lines.append("passed %d of %d container checks" % (report["passed"], report["total"]))
-    (ROOT / "eval_logs" / "container_static_check.txt").write_text(
+    (OUT / "container_static_check.txt").write_text(
         "\n".join(lines) + "\n", encoding="utf-8")
     print("container static check: %d of %d checks passed" % (
         report["passed"], report["total"]))

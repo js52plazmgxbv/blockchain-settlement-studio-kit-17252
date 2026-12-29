@@ -5,4 +5,6 @@
 # host checkout; the solve image itself contains only app/ by design.
 set -eu
 cd "$(dirname "$0")/.."
-exec python3 eval_logs/verify.py
+# No bytecode writes: a normal run leaves the checkout byte identical.
+export PYTHONDONTWRITEBYTECODE=1
+exec python3 eval_logs/verify.py "$@"

@@ -4,8 +4,8 @@ Reads milestones/DAG.json, proves the graph is acyclic, checks every
 checkpoint folder, then replays the functional evidence in order:
 baseline fails, reference passes, alternative passes with negative
 controls rejected, and the mutation, SPDX, and manifest artifacts
-meet their thresholds. Writes eval_logs/milestones_report.json with
-no timestamps, so repeat runs are byte identical.
+meet their thresholds. Writes milestones_report.json to the output
+directory with no timestamps.
 """
 
 import json
@@ -18,6 +18,12 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+# Runtime reports go to the caller provided output directory (a
+# temporary folder during normal verification); committed logs under
+# eval_logs/ are only refreshed with verify.py --update-logs. The
+# mutation and SPDX reports are read from that same directory so a
+# normal run never depends on or rewrites committed evidence.
+OUT = pathlib.Path(os.environ.get("EVAL_LOGS_OUT_DIR") or ROOT / "eval_logs")
 ENV = dict(os.environ, PYTHONHASHSEED="0", PYTHONDONTWRITEBYTECODE="1")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from apply_patch import PatchError, apply_unified_diff
@@ -91,9 +97,9 @@ def main():
         passed, _, _ = suite_result("eval_logs/negative/" + patch.name)
         negative_rejected += 0 if passed else 1
 
-    mutation_path = ROOT / "eval_logs" / "mutation_report.json"
+    mutation_path = OUT / "mutation_report.json"
     mutation = json.loads(mutation_path.read_text(encoding="utf-8")) if mutation_path.is_file() else {}
-    spdx_path = ROOT / "eval_logs" / "spdx_scan.json"
+    spdx_path = OUT / "spdx_scan.json"
     spdx = json.loads(spdx_path.read_text(encoding="utf-8")) if spdx_path.is_file() else {}
     manifest_present = (ROOT / "SHA256SUMS").is_file()
 
@@ -119,7 +125,8 @@ def main():
         "total": len(milestones),
         "all_passed": passed == len(milestones),
     }
-    (ROOT / "eval_logs" / "milestones_report.json").write_text(
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "milestones_report.json").write_text(
         json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print("milestone replay: %d of %d milestones passed, dag acyclic %s" % (
         passed, len(milestones), str(graph_ok).lower()))

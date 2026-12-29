@@ -35,9 +35,14 @@ things with real test runs: the unmodified baseline fails, the
 reference patch passes, the alternative implementation passes, and
 partial or shortcut patches are rejected. It then runs mutation
 testing, milestone checkpoint replay, an SPDX inventory scan, and
-the SHA256SUMS manifest check. Logs land in eval_logs/ with stable
-names: unmodified_fail.txt, patched_pass.txt, alt_impl_pass.txt, and
-negative_suite.txt.
+the SHA256SUMS manifest check, which runs first, before any log is
+regenerated. Runtime logs go to a temporary directory, so a normal
+run leaves the checkout byte identical on any Python 3.12 patch
+release; the committed logs in eval_logs/ (unmodified_fail.txt,
+patched_pass.txt, alt_impl_pass.txt, negative_suite.txt) are only
+refreshed by an explicit `python3 eval_logs/verify.py
+--update-logs`, after which both SHA256SUMS manifests are
+regenerated.
 
 ## Container
 

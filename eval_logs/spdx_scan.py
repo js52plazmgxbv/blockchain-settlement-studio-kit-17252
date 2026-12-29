@@ -7,10 +7,15 @@ installation steps. Writes a stable text and JSON inventory.
 
 import ast
 import json
+import os
 import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+# Runtime reports go to the caller provided output directory (a
+# temporary folder during normal verification); committed logs under
+# eval_logs/ are only refreshed with verify.py --update-logs.
+OUT = pathlib.Path(os.environ.get("EVAL_LOGS_OUT_DIR") or ROOT / "eval_logs")
 STDLIB = set(sys.stdlib_module_names)
 LOCAL = {"settlement", "cli", "apply_patch"}
 
@@ -53,7 +58,8 @@ def main():
             {"component": "python base image", "spdx": "PSF-2.0"},
         ],
     }
-    (ROOT / "eval_logs" / "spdx_scan.json").write_text(
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "spdx_scan.json").write_text(
         json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     lines = [
         "SPDX inventory",
@@ -65,7 +71,7 @@ def main():
         "task code license: MIT",
         "standard library license: PSF-2.0",
     ]
-    (ROOT / "eval_logs" / "spdx_scan.txt").write_text(
+    (OUT / "spdx_scan.txt").write_text(
         "\n".join(lines) + "\n", encoding="utf-8")
     print("spdx scan: %d imports, %d third party, 0 copyleft" % (
         len(imports), len(third_party)))

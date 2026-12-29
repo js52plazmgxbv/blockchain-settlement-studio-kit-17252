@@ -3,9 +3,18 @@
 Copies the repo into temporary folders and runs the real test suite
 against the baseline, the reference patch, the alternative patch, and
 each negative control patch. Then runs mutation testing, milestone
-checkpoint replay, the SPDX inventory scan, and the SHA256SUMS check.
-Logged output is normalized (temporary paths and test durations are
-stripped) so repeat runs produce byte identical logs.
+checkpoint replay, the SPDX inventory scan, and the container static
+check.
+
+Two guards keep a clean checkout green on any Python 3.12 patch
+release. First, both SHA256SUMS manifests are verified at the very
+start of main(), before anything is regenerated, so the check always
+covers the committed delivery files exactly as checked out. Second,
+every runtime log and report is written to a temporary directory;
+the committed files under eval_logs/ are only overwritten when
+--update-logs is passed explicitly. Normal verification therefore
+leaves the working tree byte identical, even though unittest
+traceback formatting can differ between Python patch releases.
 """
 
 import hashlib
@@ -17,6 +26,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+
+sys.dont_write_bytecode = True
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LOGS = ROOT / "eval_logs"
@@ -81,27 +92,74 @@ def scenario(label, patch_rel):
     }
 
 
-def run_step(script):
+def run_step(script, out_dir):
+    env = dict(ENV, EVAL_LOGS_OUT_DIR=str(out_dir))
     proc = subprocess.run([sys.executable, str(LOGS / script)], cwd=ROOT,
-                          capture_output=True, text=True, env=ENV, timeout=600)
+                          capture_output=True, text=True, env=env, timeout=600)
     return proc.returncode, proc.stdout + proc.stderr
 
 
-def main():
+def check_manifest(manifest):
+    """Return (entry_count, ok, bad_paths) for one SHA256SUMS file."""
+    if not manifest.is_file():
+        return 0, False, [str(manifest.relative_to(ROOT)) + " (missing)"]
+    entries = [ln.split(None, 1) for ln in
+               manifest.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    bad = []
+    for parts in entries:
+        if len(parts) != 2:
+            bad.append("malformed line: " + " ".join(parts))
+            continue
+        rel = parts[1].strip().lstrip("*")
+        target = ROOT / rel
+        if not target.is_file():
+            bad.append(rel + " (missing)")
+        elif hashlib.sha256(target.read_bytes()).hexdigest() != parts[0]:
+            bad.append(rel)
+    return len(entries), bool(entries) and not bad, bad
+
+
+def verify_manifests_first(update_logs):
+    """Check both manifests before any log is regenerated.
+
+    Returns (root_entries, all_ok). In normal mode a mismatch fails
+    fast: the checkout itself is not the committed delivery. With
+    --update-logs the result is only reported, because refreshing
+    committed logs legitimately makes the manifests stale until they
+    are regenerated.
+    """
+    root_entries, root_ok, root_bad = check_manifest(ROOT / "SHA256SUMS")
+    print("sha256 manifest check: %d entries, ok=%s" % (
+        root_entries, str(root_ok).lower()))
+    eval_entries, eval_ok, eval_bad = check_manifest(LOGS / "SHA256SUMS")
+    print("eval_logs sha256 manifest check: %d entries, ok=%s" % (
+        eval_entries, str(eval_ok).lower()))
+    for rel in root_bad + eval_bad:
+        print("sha256 manifest mismatch: " + rel)
+    return root_entries, root_ok and eval_ok
+
+
+def run_all(out_dir, update_logs):
+    sha_entries, sha_ok = verify_manifests_first(update_logs)
+    if not sha_ok and not update_logs:
+        print("manifest check failed before log regeneration; "
+              "checkout does not match the committed delivery")
+        return 1
+
     results = {}
     nop = scenario("unmodified baseline", None)
-    (LOGS / "unmodified_fail.txt").write_text(nop["log"], encoding="utf-8")
+    (out_dir / "unmodified_fail.txt").write_text(nop["log"], encoding="utf-8")
     results["nop"] = nop
     print("unmodified baseline: exit %d, %d of %d tests failing" % (
         nop["exit_code"], nop["failures"], nop["total"]))
 
     ref = scenario("reference patch", "solution/reference.patch")
-    (LOGS / "patched_pass.txt").write_text(ref["log"], encoding="utf-8")
+    (out_dir / "patched_pass.txt").write_text(ref["log"], encoding="utf-8")
     results["ref"] = ref
     print("reference patch: exit %d, %d tests" % (ref["exit_code"], ref["total"]))
 
     alt = scenario("alternative implementation", "solution/alt_impl.patch")
-    (LOGS / "alt_impl_pass.txt").write_text(alt["log"], encoding="utf-8")
+    (out_dir / "alt_impl_pass.txt").write_text(alt["log"], encoding="utf-8")
     results["alt"] = alt
     print("alternative implementation: exit %d, %d tests" % (
         alt["exit_code"], alt["total"]))
@@ -120,39 +178,22 @@ def main():
                 outcome["failures"], outcome["total"], str(ok).lower()))
         print(negative_lines[-1])
     negative_lines.append("rejected %d of %d negative controls" % (rejected, len(patches)))
-    (LOGS / "negative_suite.txt").write_text(
+    (out_dir / "negative_suite.txt").write_text(
         "\n".join(negative_lines) + "\n", encoding="utf-8")
 
-    container_code, container_out = run_step("container_static_check.py")
+    container_code, container_out = run_step("container_static_check.py", out_dir)
     print(container_out.strip())
-    spdx_code, spdx_out = run_step("spdx_scan.py")
+    spdx_code, spdx_out = run_step("spdx_scan.py", out_dir)
     print(spdx_out.strip())
-    mutation_code, mutation_out = run_step("mutation_runner.py")
+    mutation_code, mutation_out = run_step("mutation_runner.py", out_dir)
     print(mutation_out.strip())
-    milestone_code, milestone_out = run_step("milestones_replay.py")
+    milestone_code, milestone_out = run_step("milestones_replay.py", out_dir)
     print(milestone_out.strip())
 
-    mutation = json.loads((LOGS / "mutation_report.json").read_text(encoding="utf-8"))
-    spdx = json.loads((LOGS / "spdx_scan.json").read_text(encoding="utf-8"))
-    container = json.loads((LOGS / "container_static_check.json").read_text(encoding="utf-8"))
-    milestones = json.loads((LOGS / "milestones_report.json").read_text(encoding="utf-8"))
-
-    manifest = ROOT / "SHA256SUMS"
-    sha_entries = 0
-    sha_ok = False
-    if manifest.is_file():
-        entries = [ln.split(None, 1) for ln in
-                   manifest.read_text(encoding="utf-8").splitlines() if ln.strip()]
-        sha_entries = len(entries)
-        sha_ok = sha_entries > 0 and all(
-            len(parts) == 2
-            and (ROOT / parts[1].strip().lstrip("*")).is_file()
-            and hashlib.sha256(
-                (ROOT / parts[1].strip().lstrip("*")).read_bytes()).hexdigest() == parts[0]
-            for parts in entries)
-        print("sha256 manifest check: %d entries, ok=%s" % (sha_entries, str(sha_ok).lower()))
-    else:
-        print("sha256 manifest check: SHA256SUMS missing")
+    mutation = json.loads((out_dir / "mutation_report.json").read_text(encoding="utf-8"))
+    spdx = json.loads((out_dir / "spdx_scan.json").read_text(encoding="utf-8"))
+    container = json.loads((out_dir / "container_static_check.json").read_text(encoding="utf-8"))
+    milestones = json.loads((out_dir / "milestones_report.json").read_text(encoding="utf-8"))
 
     checks = {
         "nop_fails": nop["exit_code"] != 0 and nop["failures"] > 0,
@@ -184,11 +225,23 @@ def main():
         "checks": checks,
         "all_ok": all(checks.values()),
     }
-    (LOGS / "verify_summary.json").write_text(
+    (out_dir / "verify_summary.json").write_text(
         json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2, sort_keys=True))
     return 0 if summary["all_ok"] else 1
 
 
+def main(argv):
+    update_logs = "--update-logs" in argv
+    unknown = [arg for arg in argv if arg != "--update-logs"]
+    if unknown:
+        print("usage: verify.py [--update-logs]")
+        return 2
+    if update_logs:
+        return run_all(LOGS, update_logs=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        return run_all(pathlib.Path(tmp), update_logs=False)
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(sys.argv[1:]))

@@ -17,6 +17,10 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+# Runtime reports go to the caller provided output directory (a
+# temporary folder during normal verification); committed logs under
+# eval_logs/ are only refreshed with verify.py --update-logs.
+OUT = pathlib.Path(os.environ.get("EVAL_LOGS_OUT_DIR") or ROOT / "eval_logs")
 ENV = dict(os.environ, PYTHONHASHSEED="0", PYTHONDONTWRITEBYTECODE="1")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from apply_patch import PatchError, apply_unified_diff
@@ -151,7 +155,8 @@ def main():
         "target_percent": 85,
         "mutants": results,
     }
-    out = ROOT / "eval_logs" / "mutation_report.json"
+    OUT.mkdir(parents=True, exist_ok=True)
+    out = OUT / "mutation_report.json"
     out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n",
                    encoding="utf-8")
     print("mutation testing: detected %d of %d mutants, detection rate %s percent" % (
