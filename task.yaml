@@ -1,0 +1,23 @@
+name: blockchain-settlement-hardening
+version: "1.0"
+category: security-hardening
+difficulty: hard
+description: Harden a synthetic blockchain settlement intake service covering signatures, replay, idempotency, compliance screening, integer fees, roles, key rotation, audit chaining, and deterministic offline state verification.
+environment:
+  dockerfile: Dockerfile
+  compose: docker-compose.yml
+  network: none
+  workspace: app
+agent:
+  timeout_sec: 7200
+verifier:
+  timeout_sec: 1200
+  tests_dir: tests
+solution:
+  solve_script: solution/solve.sh
+tags:
+  - blockchain
+  - settlement
+  - compliance
+  - hmac
+  - audit-chain

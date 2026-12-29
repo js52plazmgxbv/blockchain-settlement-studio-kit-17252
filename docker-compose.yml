@@ -1,0 +1,16 @@
+services:
+  settlement:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: blockchain-settlement-studio-kit:local
+    working_dir: /app
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./app:/app:ro
+    command: ["python3", "cli.py", "verify"]

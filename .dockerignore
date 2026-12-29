@@ -1,0 +1,14 @@
+tests/
+solution/
+eval_logs/
+milestones/
+checkpoints/
+.git/
+__pycache__/
+*.pyc
+SHA256SUMS
+README.md
+LICENSING.md
+LICENSE
+instruction.md
+task.yaml

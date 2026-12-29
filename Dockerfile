@@ -1,0 +1,6 @@
+FROM python:3.12-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY app/ /app/
+USER 10001
+CMD ["python3", "cli.py", "verify"]
